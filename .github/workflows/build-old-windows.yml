@@ -48,6 +48,8 @@ jobs:
       - name: Package Windows x64 unsigned
         shell: pwsh
         working-directory: src
+        env:
+          CL: /D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS
         run: pnpm run package:desktop:win:x64:unsigned
       - name: Upload exe to archive release
         shell: pwsh
