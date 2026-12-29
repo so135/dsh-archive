@@ -33,7 +33,7 @@ npm install -g ./dsh-0.4.0-rc.2.tgz   # 从本仓库下载的包本地安装
 | linux-x64 | `0.4.0-rc.2` | 393 MB | `deepseek-harness-0.4.0-rc.2-linux-x86_64.AppImage` |
 | macos-arm64 | `0.4.0-rc.2` | 274 MB | `deepseek-harness-0.4.0-rc.2-mac-arm64.dmg` |
 | macos-x64 | `未知（官方未标注）` | 276 MB | `deepseek-harness-macos-x64.dmg` |
-| windows-x64 | `0.4.0-rc.2` | 294 MB | `deepseek-harness-0.4.0-rc.2-win-x64.exe` |
+| windows-x64 | `0.4.0-rc.2` | 299 MB | `deepseek-harness-0.4.0-rc.2-win-x64.exe` |
 
 ## 校验文件
 
