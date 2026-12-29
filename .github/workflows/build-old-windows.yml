@@ -64,6 +64,11 @@ jobs:
         shell: pwsh
         working-directory: src
         run: pnpm install --frozen-lockfile
+      - name: Rebuild native modules
+        shell: pwsh
+        working-directory: src
+        continue-on-error: true
+        run: pnpm rebuild
       - name: Prebuild libraries (older versions need this)
         shell: pwsh
         working-directory: src
