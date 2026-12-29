@@ -122,6 +122,12 @@ jobs:
         env:
           CL: /D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS
           DSH_DESKTOP_APP_ID: com.deepseek.harness
+          DSH_DESKTOP_AUTO_UPDATE_ENV: test
+          DOWNLOAD_TEST_ORIGIN: https://download.deepseek.com
+          DOWNLOAD_PROD_ORIGIN: https://download.deepseek.com
+          DOWNLOAD_TEST_RELEASE_ID: '0123456789abcdef0123456789abcdef'
+          DSH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN: https://www.deepseek.com
+          DSH_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN: https://www.deepseek.com
         run: |
           $scripts = (Get-Content package.json -Raw | ConvertFrom-Json).scripts
           if ($scripts.'package:desktop:win:x64:unsigned') {
