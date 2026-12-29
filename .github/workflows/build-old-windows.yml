@@ -37,15 +37,29 @@ jobs:
         shell: pwsh
         working-directory: src/apps/desktop
         run: |
-          @"
-          DSH_DESKTOP_APP_ID=com.deepseek.harness
-          DSH_DESKTOP_AUTO_UPDATE_ENV=test
-          DOWNLOAD_TEST_ORIGIN=https://download.deepseek.com
-          DOWNLOAD_TEST_RELEASE_ID=0123456789abcdef0123456789abcdef
-          DSH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN=https://www.deepseek.com
-          DSH_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN=https://www.deepseek.com
-          DSH_DESKTOP_MANDATORY_UPDATE_CONFIG='{"allowedAuthOrigins":["https://www.deepseek.com"]}'
-          "@ | Set-Content -Encoding utf8 .env.windows
+          $values = @{
+            DSH_DESKTOP_APP_ID = 'com.deepseek.harness'
+            DSH_DESKTOP_AUTO_UPDATE_ENV = 'test'
+            DOWNLOAD_TEST_ORIGIN = 'https://download.deepseek.com'
+            DOWNLOAD_PROD_ORIGIN = 'https://download.deepseek.com'
+            DOWNLOAD_TEST_RELEASE_ID = '0123456789abcdef0123456789abcdef'
+            DSH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN = 'https://www.deepseek.com'
+            DSH_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN = 'https://www.deepseek.com'
+            DSH_DESKTOP_MANDATORY_UPDATE_CONFIG = "'{\"allowedAuthOrigins\":[\"https://www.deepseek.com\"]}'"
+          }
+          if (Test-Path .env.windows.example) {
+            $keys = Get-Content .env.windows.example |
+              Where-Object { $_ -match '^\s*#?\s*([A-Z][A-Z0-9_]+)=' } |
+              ForEach-Object { $Matches[1] } | Select-Object -Unique
+            $lines = foreach ($k in $keys) {
+              if ($values.ContainsKey($k)) { "$k=$($values[$k])" }
+            }
+            $lines | Set-Content -Encoding utf8 .env.windows
+          } else {
+            $values.GetEnumerator() | ForEach-Object { "$($_.Key)=$($_.Value)" } |
+              Set-Content -Encoding utf8 .env.windows
+          }
+          Get-Content .env.windows
       - name: Install dependencies
         shell: pwsh
         working-directory: src
