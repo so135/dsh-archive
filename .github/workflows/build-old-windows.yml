@@ -79,7 +79,7 @@ jobs:
           CL: /D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS
         run: |
           pnpm run build:native-system
-          pnpm run build:lib
+          pnpm --filter @deepseek-ai/node-addon-system run build
       - name: Package Windows x64 unsigned
         shell: pwsh
         continue-on-error: true
