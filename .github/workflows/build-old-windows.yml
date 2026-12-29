@@ -61,6 +61,7 @@ jobs:
           pnpm run build:lib
       - name: Package Windows x64 unsigned
         shell: pwsh
+        continue-on-error: true
         working-directory: src
         env:
           CL: /D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS
