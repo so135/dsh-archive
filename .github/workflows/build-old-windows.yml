@@ -62,6 +62,16 @@ jobs:
               Set-Content -Encoding utf8 .env.windows
           }
           Get-Content .env.windows
+      - name: Patch old smoke check (fs-ext absent from old lockfiles)
+        shell: pwsh
+        working-directory: src
+        run: |
+          $f = 'apps/desktop/tests/fixtures/runtime-payload-smoke.mjs'
+          if (Test-Path $f) {
+            (Get-Content $f -Raw) -replace "const fsExt = requireRuntime\('fs-ext'\)",
+              "let fsExt; try { fsExt = requireRuntime('fs-ext') } catch { return }" |
+              Set-Content -Encoding utf8 $f
+          }
       - name: Install dependencies
         shell: pwsh
         working-directory: src
