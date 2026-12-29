@@ -96,6 +96,7 @@ jobs:
         working-directory: src
         env:
           CL: /D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS
+          DSH_DESKTOP_APP_ID: com.deepseek.harness
         run: pnpm run package:desktop:win:x64:unsigned
       - name: Upload exe to archive release
         shell: pwsh
