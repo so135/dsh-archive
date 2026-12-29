@@ -1,0 +1,643 @@
+{
+  "package": "@deepseek-ai/dsh",
+  "description": "dsh CLI: profile launch, plugin management, and configuration inspection",
+  "dist_tags": {
+    "latest": "0.4.0-rc.2",
+    "stage": "0.0.0-stage.1",
+    "next": "0.4.0-rc.2",
+    "alpha": "0.4.1-alpha.1"
+  },
+  "version_count": 63,
+  "versions": [
+    {
+      "version": "0.0.1-rc.1",
+      "file": "releases/dsh-0.0.1-rc.1.tgz",
+      "size_bytes": 24341,
+      "sha256": "0b06d8746257435951d1efb9b6c56fb405286008df70b3b71c308023c1009d72",
+      "npm_integrity": "sha512-M/fYF6HLIlynRN+CGKapkKYX/pWzFLoZEARWYup+30ngo9e3yhAZGWFl7YLAgG0Yr/BuP55T4Z4hBMWkae4B1w==",
+      "integrity_verified": true,
+      "published": "2026-08-10T19:41:11.858Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.0.1-rc.1.tgz"
+    },
+    {
+      "version": "0.0.1-rc.2",
+      "file": "releases/dsh-0.0.1-rc.2.tgz",
+      "size_bytes": 26210,
+      "sha256": "4ed0a571b7f8de9c8a24bc3acd4da99cadf7273061ed10d17c360d9397527196",
+      "npm_integrity": "sha512-hH7fTV+mrgCjPAeZtTyctHzudbpBwJZC7ihOv21zGYT0LELI8veVH7MKtB/Vme+6e/341VeNLhTaJM/R+pLFVA==",
+      "integrity_verified": true,
+      "published": "2026-08-11T15:24:24.646Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.0.1-rc.2.tgz"
+    },
+    {
+      "version": "0.0.1-rc.5",
+      "file": "releases/dsh-0.0.1-rc.5.tgz",
+      "size_bytes": 32678,
+      "sha256": "e472a52cc905e1aa16d2f76c73f81dbc906cac0def3c8b0fdc188271a193ef70",
+      "npm_integrity": "sha512-SzbhJjz+Kh63z8bHdWmceJ1R/pnx4jPdIIBeJRsZc7HskoYhmi+CkMnXWkspChbElqBsKh7JEviuv/2r0zWEvA==",
+      "integrity_verified": true,
+      "published": "2026-08-12T22:36:12.201Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.0.1-rc.5.tgz"
+    },
+    {
+      "version": "0.1.0-rc.2",
+      "file": "releases/dsh-0.1.0-rc.2.tgz",
+      "size_bytes": 32654,
+      "sha256": "90598f6ca2bbb07643b545e1107c0253f0c700c49e3141a3153fbd5a34cd508a",
+      "npm_integrity": "sha512-63A6IetlVQwGDgoni3AFnfJnX0c5kkMtySSQYE5ejjUCCW0Uf550Di5SCk6v8vSAFxveDyQWyss300keHbYceQ==",
+      "integrity_verified": true,
+      "published": "2026-08-13T09:48:26.232Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.0-rc.2.tgz"
+    },
+    {
+      "version": "0.1.0-rc.3",
+      "file": "releases/dsh-0.1.0-rc.3.tgz",
+      "size_bytes": 32664,
+      "sha256": "5483b2862a126396603f9666c15de2fff5f802d8060eec91fa9bd372850671ef",
+      "npm_integrity": "sha512-DEe7BA6dXAoxr1ybzTJ9M8uZ8onG2dukB8k58Vo3TUbxF7khl56HvXK9djCyl0tm6cetaSDBcXGM/O640dfb5w==",
+      "integrity_verified": true,
+      "published": "2026-08-13T11:16:22.904Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.0-rc.3.tgz"
+    },
+    {
+      "version": "0.1.0-rc.6",
+      "file": "releases/dsh-0.1.0-rc.6.tgz",
+      "size_bytes": 32644,
+      "sha256": "1b8a9a0ad3c7feaece47926e0bd37ca151c7ccfa997953afa5fd01261784eadc",
+      "npm_integrity": "sha512-brpZfED7ieRa2PQ5tUxMhHrM1pb2CmKFVM/f6yMULBDMicahk+Z2OsHgTwTDnoiZm23Ftu9rQz0NN4pflaoJcg==",
+      "integrity_verified": true,
+      "published": "2026-08-13T12:35:03.812Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.0-rc.6.tgz"
+    },
+    {
+      "version": "0.1.0-rc.7",
+      "file": "releases/dsh-0.1.0-rc.7.tgz",
+      "size_bytes": 32872,
+      "sha256": "2f8f0b763d611ac536f7a9411ee43c0afc067c1b8732c3102c04dbe398bcacc5",
+      "npm_integrity": "sha512-ZceDCJ8FAywih+USW/OMk9jEhunlvJBGEz4kqrhau23hPzbciOazZrywH0nBRsaalSeAJ1JGBmjtw4OSjToStw==",
+      "integrity_verified": true,
+      "published": "2026-08-17T11:50:59.194Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.0-rc.7.tgz"
+    },
+    {
+      "version": "0.1.0-rc.8",
+      "file": "releases/dsh-0.1.0-rc.8.tgz",
+      "size_bytes": 33651,
+      "sha256": "b8b0db6f3bcf3aed77c25bb901fdb9d0ef0f79bd8ca403b52e34c14a71d1487f",
+      "npm_integrity": "sha512-VQU5NlomrKLRgcXuOf+sxWFvqxPA8q9vMhrKPlPPXiOJEhGlGlAdiyxZvZxkCVI+v0zbhe21cY3/luLyxpSzzA==",
+      "integrity_verified": true,
+      "published": "2026-08-19T15:41:29.655Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.0-rc.8.tgz"
+    },
+    {
+      "version": "0.1.1-rc.1",
+      "file": "releases/dsh-0.1.1-rc.1.tgz",
+      "size_bytes": 33671,
+      "sha256": "c58c1e358419c8907cbb6adb43065c3c1e824042489ab0ad917e95e0a0418056",
+      "npm_integrity": "sha512-HVauMT0F7MWUctkxzBcu5PMFc8j0lm0kX+4IbcUsA7Oh+/xv7xhigEDP0SaSOM/kR48U/BldHbZru116DcZz0w==",
+      "integrity_verified": true,
+      "published": "2026-08-21T06:49:18.639Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.1-rc.1.tgz"
+    },
+    {
+      "version": "0.1.1-rc.2",
+      "file": "releases/dsh-0.1.1-rc.2.tgz",
+      "size_bytes": 33675,
+      "sha256": "47ec05f45ada5ab87779ae18a90456b5ebff5421dc0ff5c179677d65e1c16057",
+      "npm_integrity": "sha512-UP1UIh6q3Gme/yXRn/QL2P8IsVlv8Shpg22TRJIZPsCRWLm4CBiA1MUvXmJAfsOEETBMLAl+xWPtFw6ICsN3wg==",
+      "integrity_verified": true,
+      "published": "2026-08-21T12:42:19.422Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.1-rc.2.tgz"
+    },
+    {
+      "version": "0.1.2-alpha.2",
+      "file": "releases/dsh-0.1.2-alpha.2.tgz",
+      "size_bytes": 15257,
+      "sha256": "5bf062a26a490853ffb9294fe3c9fb2047f029be3545612dea45718a81920a47",
+      "npm_integrity": "sha512-4TvTC5kRKlgtSU2UTBv+cID9a2Z+6+m6mpvjXWJfVzuTkflCff6s4MsQpFJTCmwFh/k7zNWe7qFXcLYMV/5VvA==",
+      "integrity_verified": true,
+      "published": "2026-08-30T14:10:52.613Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.2-alpha.2.tgz"
+    },
+    {
+      "version": "0.1.2-alpha.3",
+      "file": "releases/dsh-0.1.2-alpha.3.tgz",
+      "size_bytes": 15250,
+      "sha256": "33094a4be271f9e74b32fb3834725a9f0d53ed25f13417506ffee1b5700dafc7",
+      "npm_integrity": "sha512-VvATzYmQ4LMJREJ9e2POKksSHRfqP3y9pghplLBaQBuw2BqfbC0mQUVsaPwxe4wlcpj+riEgn8OJB01YnpF+3A==",
+      "integrity_verified": true,
+      "published": "2026-08-31T16:20:52.856Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.2-alpha.3.tgz"
+    },
+    {
+      "version": "0.1.2-alpha.4",
+      "file": "releases/dsh-0.1.2-alpha.4.tgz",
+      "size_bytes": 15265,
+      "sha256": "4ff27f5ec83993e096468cc25b1b191fbfa47e1f25fd00fc844b299d71e3f09f",
+      "npm_integrity": "sha512-+dOvmCxBNs4fWkBqAw1trAYE/5Ue/SmcC+ZKUfKAK/ai/FAgsSeiZkOhRQudVHuq/DZUhFH8BYkibhprhYqgAA==",
+      "integrity_verified": true,
+      "published": "2026-09-01T16:01:23.092Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.2-alpha.4.tgz"
+    },
+    {
+      "version": "0.1.2-alpha.5",
+      "file": "releases/dsh-0.1.2-alpha.5.tgz",
+      "size_bytes": 15268,
+      "sha256": "c6d469e0227c59b0aee80a19c4a032f44b263e2d4eb5d44701704ed5afc1371b",
+      "npm_integrity": "sha512-MrD2rPhmjz+8Phs+d9lD9xL1qswCYjcSHMd96fF8NTdDm7FRRsU5QhLDR0x6U4JwGxEvee1pccuvbZY6NyEQhA==",
+      "integrity_verified": true,
+      "published": "2026-09-02T08:38:34.797Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.2-alpha.5.tgz"
+    },
+    {
+      "version": "0.1.2-rc.1",
+      "file": "releases/dsh-0.1.2-rc.1.tgz",
+      "size_bytes": 15248,
+      "sha256": "ca370668053ad6d0ac325e919ef5f65de53de00b7bad78008e6fb422dfce3530",
+      "npm_integrity": "sha512-RPq48TzxvwpdT9/7W1tbhZDBMmeK+bxDrX9cqQC27Wx/LqtgJF8PSa3b3xriU8oxtvhwYmk21w2cej3uMQrnVA==",
+      "integrity_verified": true,
+      "published": "2026-09-03T06:21:52.107Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.2-rc.1.tgz"
+    },
+    {
+      "version": "0.1.3-alpha.2",
+      "file": "releases/dsh-0.1.3-alpha.2.tgz",
+      "size_bytes": 15416,
+      "sha256": "6bced5e2da1000509e6d6a2b12242d4aac6ebdda8f12b7fe142a11c474409551",
+      "npm_integrity": "sha512-rmf4xgzU9+abvaQ//slyBBhADtPu8fv+SZjxmh4GJwJMZipVa7hNU5m23HgVcB3LNmuGltuQ7jyypuhJ5yU69A==",
+      "integrity_verified": true,
+      "published": "2026-09-07T13:11:36.213Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.3-alpha.2.tgz"
+    },
+    {
+      "version": "0.1.5-alpha.1",
+      "file": "releases/dsh-0.1.5-alpha.1.tgz",
+      "size_bytes": 16628,
+      "sha256": "c75e7e9168500eca90d27813d6d2b02eab124152c995f43bfa5c6a2504ac79e0",
+      "npm_integrity": "sha512-AUjywjrPnhXcAdAjRNgyQa1QCnplFTNYZ+XpR9uCZdbg2FiCb06pHyoDUB2Wxuddzid9D7pVwEiU1OTl4Oshsg==",
+      "integrity_verified": true,
+      "published": "2026-09-08T15:57:30.560Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.5-alpha.1.tgz"
+    },
+    {
+      "version": "0.1.5-alpha.2",
+      "file": "releases/dsh-0.1.5-alpha.2.tgz",
+      "size_bytes": 16621,
+      "sha256": "758e7c8dbeb2921595c8ca1b1ad5cdf86feed11566d431ac5d5a16f05dcfb050",
+      "npm_integrity": "sha512-nzkfldYf3rIXeW0gfExtxoUdhaivsO+kAaKV4JpNLZC0OtxAUlnAZ0yHzf03IaOTNtAP/aXS7FOAr5O8Lckr1A==",
+      "integrity_verified": true,
+      "published": "2026-09-09T14:41:15.754Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.5-alpha.2.tgz"
+    },
+    {
+      "version": "0.1.5-rc.1",
+      "file": "releases/dsh-0.1.5-rc.1.tgz",
+      "size_bytes": 16622,
+      "sha256": "1a79719f1c763918ac30e8194df783a9330c6b12d5f04c950731a3f8a1c3d9d0",
+      "npm_integrity": "sha512-rmNmzQCg3oIc1z8xH7izRSOuy1TNzq+/NILyfM+7e8DKOyV+yBtg47WEsqR2SiIe1ATec3L/rUa1YhIcfQ2XEg==",
+      "integrity_verified": true,
+      "published": "2026-09-10T03:12:53.293Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.5-rc.1.tgz"
+    },
+    {
+      "version": "0.1.5-rc.2",
+      "file": "releases/dsh-0.1.5-rc.2.tgz",
+      "size_bytes": 16630,
+      "sha256": "f4c54839d69e82bf1c3a5a41a910c3ce1405cd9e9d97d753c0c04f406c7d7480",
+      "npm_integrity": "sha512-8Xc8hCQHcIWRmTCVU/xZdp6/qMsWMeAd2ObChKDEsfhUPJFXx6H0lgeb1DxUMD86HZrrVN+1bCvn1ppjZ/fOxw==",
+      "integrity_verified": true,
+      "published": "2026-09-10T14:57:10.790Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.5-rc.2.tgz"
+    },
+    {
+      "version": "0.1.6-alpha.1",
+      "file": "releases/dsh-0.1.6-alpha.1.tgz",
+      "size_bytes": 17380,
+      "sha256": "f4afd013da74989ca068d37db1d04d552d7f9c8d5296ff66c50d67180a6384f8",
+      "npm_integrity": "sha512-i6rIfIF2FEAINJY9TnihdFFuE1CfD/Htjcb7sqpYWujLrfkxwsFp8shyvAUz+Aj2yU28N0zd/HSxMaOnbRhoBw==",
+      "integrity_verified": true,
+      "published": "2026-09-15T03:23:13.750Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.6-alpha.1.tgz"
+    },
+    {
+      "version": "0.1.6-alpha.2",
+      "file": "releases/dsh-0.1.6-alpha.2.tgz",
+      "size_bytes": 20711,
+      "sha256": "a3c14d175c051023dcde078fb273b287b13b4b77654ea90b52d956cbf409178d",
+      "npm_integrity": "sha512-PHR/3ZHpJNWXlDQ3U9weFb7calWbSMJd2GD3z2iPJ8zAKL7ipuzyPy5xGbaXf2OA8hc0SAGJeoUW7nfatCNOYw==",
+      "integrity_verified": true,
+      "published": "2026-09-17T13:52:10.201Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.6-alpha.2.tgz"
+    },
+    {
+      "version": "0.1.5-rc.3",
+      "file": "releases/dsh-0.1.5-rc.3.tgz",
+      "size_bytes": 16627,
+      "sha256": "4977d29233a5928a4ef1c16e44bdc19d77bbf38f16823d54ec87c5b0198830bf",
+      "npm_integrity": "sha512-c0W6Xqc4ChjFcCJkbzPeIxZQdnbKqe+QAcJzWGtogg0ZzsnZRcw3vopMyZ5oZU6E2fmyqGcyDR1sBeiCH4yHcg==",
+      "integrity_verified": true,
+      "published": "2026-09-22T05:55:20.869Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.5-rc.3.tgz"
+    },
+    {
+      "version": "0.1.7-alpha.1",
+      "file": "releases/dsh-0.1.7-alpha.1.tgz",
+      "size_bytes": 21967,
+      "sha256": "fa564da5a777a5d4486eb8800d7eee6dff232b0d58bd3c07d6d353831b08eb8f",
+      "npm_integrity": "sha512-fim76775kLyal0lLNmpktZfOiOwU0P9qdluknL5Sm3F6ax9I5PcLD0W0WzqH9tMOOY8yHya5VShuEzSSh223sw==",
+      "integrity_verified": true,
+      "published": "2026-09-22T06:23:31.522Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.7-alpha.1.tgz"
+    },
+    {
+      "version": "0.1.7-alpha.2",
+      "file": "releases/dsh-0.1.7-alpha.2.tgz",
+      "size_bytes": 21966,
+      "sha256": "e19ae853b95f092448bac2ac3d0c077e59b7db209266dbc266b1c610ca2b6afb",
+      "npm_integrity": "sha512-uXuWobwmpNzqFOTFP61kgf0aH8IzU9LWPF9QWCUfv5DOtgtlm+6+zHvQMboEe0bCaitul61ySvUqd4mMNRedzw==",
+      "integrity_verified": true,
+      "published": "2026-09-22T16:08:55.647Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.7-alpha.2.tgz"
+    },
+    {
+      "version": "0.1.7-rc.1",
+      "file": "releases/dsh-0.1.7-rc.1.tgz",
+      "size_bytes": 23140,
+      "sha256": "efc7f91923ae5e7bc35a654fd80a8eee9d36ed05a141ce61083973182d78cd42",
+      "npm_integrity": "sha512-O1K076aCmqE+h4fB5J+mi3twNSAnh26OqHepaqvS5f1tccFnxhVyGpUmjcncVM5x1SX4niznmvsGrsRo9p733A==",
+      "integrity_verified": true,
+      "published": "2026-09-23T13:44:12.289Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.7-rc.1.tgz"
+    },
+    {
+      "version": "0.1.7-rc.2",
+      "file": "releases/dsh-0.1.7-rc.2.tgz",
+      "size_bytes": 23335,
+      "sha256": "5f2da7272d9485abc223e681075809a8d929697c5232ee445718e1b7e066bff8",
+      "npm_integrity": "sha512-SQFhriLvza8GnFApnC5/32AgpcyKxrWnYXhvwDOLJdgWpkCX2EexyR9c8kCkMITJXnFLEN3Qb2CEh0W36vkLyw==",
+      "integrity_verified": true,
+      "published": "2026-09-24T14:18:11.337Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.1.7-rc.2.tgz"
+    },
+    {
+      "version": "0.2.0-rc.1",
+      "file": "releases/dsh-0.2.0-rc.1.tgz",
+      "size_bytes": 23345,
+      "sha256": "ceb66bebe8117044e05f6932deaca15daea6a1ae1d0cffad079e33895f10d216",
+      "npm_integrity": "sha512-F6hKNVoGgBDIzSiyRaIlobq4UD6cwxUjh+nwXqcDmufDh87TE1izsYzs8L5cZNpF2JmPnFM1mXRNnRJ0cs43ng==",
+      "integrity_verified": true,
+      "published": "2026-09-28T12:34:03.181Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.0-rc.1.tgz"
+    },
+    {
+      "version": "0.2.0-rc.2",
+      "file": "releases/dsh-0.2.0-rc.2.tgz",
+      "size_bytes": 24265,
+      "sha256": "bd27847c445cd68a565ac1f91c06bbbcc7639ef93071f678bb59c5ebaff38859",
+      "npm_integrity": "sha512-EAJ3gPNcVt/uv8X19PMm9NkVhWgT7xXNMk0UKCVm+IQ5rpSQOcsMUa0HWlnYYVybKMsccjcRB21vVVsaXQ6IdA==",
+      "integrity_verified": true,
+      "published": "2026-09-29T09:56:27.792Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.0-rc.2.tgz"
+    },
+    {
+      "version": "0.2.1-alpha.1",
+      "file": "releases/dsh-0.2.1-alpha.1.tgz",
+      "size_bytes": 24302,
+      "sha256": "857f93aa6c85cbd92be3422380e5516f236dc5c49cda0405a958cbdf1865e8db",
+      "npm_integrity": "sha512-DJ8pwG/XqzwDrYQTgJXuIga6ku153Z4vJI/B3MzNtudVCkDaOf4O2pUQh1ToroLHPPe4mxhhFeNJ7ttNculqMw==",
+      "integrity_verified": true,
+      "published": "2026-10-03T04:53:22.343Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.1-alpha.1.tgz"
+    },
+    {
+      "version": "0.2.1-alpha.2",
+      "file": "releases/dsh-0.2.1-alpha.2.tgz",
+      "size_bytes": 24434,
+      "sha256": "e4cad394413d6af93cc1fab8d198ef995e1ba7cbd7bc43386df5ed7ef4b692d0",
+      "npm_integrity": "sha512-CkRE0uAOg2ldL2VpfF4cNRsl178CH5nM+8YklPrlMZl5ln0KhVfd42dJuRlgOXZmkpizCRvrVS8LAL+GKfgk0w==",
+      "integrity_verified": true,
+      "published": "2026-10-09T08:18:00.501Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.1-alpha.2.tgz"
+    },
+    {
+      "version": "0.2.1-alpha.3",
+      "file": "releases/dsh-0.2.1-alpha.3.tgz",
+      "size_bytes": 25084,
+      "sha256": "0b2ff7b8c9dbf4c04a3883a24a9b7a6cdccf39f36b2dc79936239a716a57c5d7",
+      "npm_integrity": "sha512-RngmQ6wIOo58crUgOMcIoj7IRo62ZZuPVORJ65jnUd1m4XbRGYtn63uPW81pjw7eJvkf8o6uaggkGF+Urfzf5w==",
+      "integrity_verified": true,
+      "published": "2026-10-14T12:35:33.988Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.1-alpha.3.tgz"
+    },
+    {
+      "version": "0.2.1-alpha.4",
+      "file": "releases/dsh-0.2.1-alpha.4.tgz",
+      "size_bytes": 25149,
+      "sha256": "9f4fe0f466d7699ddd4686ee9692ec10c6d9f98a7d175fd5e55de01b2f64c8d6",
+      "npm_integrity": "sha512-nnJP3UyD0ldlAxH0BXhBUBYE3vI7w0DECncqzAl1EotHphE5l2ggwenoaxXiISJgDTHc5BV9JWI6YU5PSI9Ifg==",
+      "integrity_verified": true,
+      "published": "2026-10-15T13:08:08.555Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.1-alpha.4.tgz"
+    },
+    {
+      "version": "0.2.1-alpha.5",
+      "file": "releases/dsh-0.2.1-alpha.5.tgz",
+      "size_bytes": 25149,
+      "sha256": "fcc433f9a35627a2255331ee7039d6a1ac01934e05384ae70624dbcdae119695",
+      "npm_integrity": "sha512-ehpWvmRskdQp+CXO66BeK2HBYB0PQitwdWY13VzUVaspPSFxk0E+cZtvQhDPgc77ZeREbz9InXQzfDJjQ2Wy7g==",
+      "integrity_verified": true,
+      "published": "2026-10-16T12:31:49.659Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.1-alpha.5.tgz"
+    },
+    {
+      "version": "0.2.1-rc.1",
+      "file": "releases/dsh-0.2.1-rc.1.tgz",
+      "size_bytes": 25131,
+      "sha256": "6d0c6fe8ad0c21797a27d6afc0cb69a022714ea0cd7331e4cba8b07b8ce19009",
+      "npm_integrity": "sha512-ce+4rnRuhkheK8++2EGm0CjHKVfF7IjUk4DO/NydRS8inAM8A0GFGQmX3cWKM4OzzbT+diIMyOiDuA1wYAZioA==",
+      "integrity_verified": true,
+      "published": "2026-10-17T03:17:24.154Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.1-rc.1.tgz"
+    },
+    {
+      "version": "0.2.1-rc.2",
+      "file": "releases/dsh-0.2.1-rc.2.tgz",
+      "size_bytes": 25130,
+      "sha256": "40e3d025c0240c4316ff42dee9bedc7709c0fb38aea10543b47076ed2af52e1d",
+      "npm_integrity": "sha512-tvY+yhfKRifthbqPe/OK0AYxM5ZkvqfYq/jMYgJcEUxiRRL1Vwra3Ti5TB6AXgSWQdiPHYh/Vp6SJa9yHwMNuw==",
+      "integrity_verified": true,
+      "published": "2026-10-17T08:36:31.655Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.1-rc.2.tgz"
+    },
+    {
+      "version": "0.2.1-rc.3",
+      "file": "releases/dsh-0.2.1-rc.3.tgz",
+      "size_bytes": 25130,
+      "sha256": "9a8f9493bfab8218215a8ca38ab8821e76dff63dc4fcb65841ef87c0aa277141",
+      "npm_integrity": "sha512-H+E9HLnHf7fJqzen84Z9Bq8ggb5xbrcbyhZjXTJLE9NabHr3zteGvTRvdvGkxPl4ov80is4WLglFmSo+/olJjg==",
+      "integrity_verified": true,
+      "published": "2026-10-23T07:54:30.267Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.1-rc.3.tgz"
+    },
+    {
+      "version": "0.2.1-rc.4",
+      "file": "releases/dsh-0.2.1-rc.4.tgz",
+      "size_bytes": 25132,
+      "sha256": "1fddead34d3c943b7a4eed1d614e14fa19925803455e28c5141645caf4b02d13",
+      "npm_integrity": "sha512-8gxl6zOi6vx1sDolH+vjh9txrpbXD+t74Z2YfWkEBtR3xP2YEtk0bbLkgLZRnYQgDxCoXitXyXDKn5k0+6iXrg==",
+      "integrity_verified": true,
+      "published": "2026-10-26T15:28:13.431Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.1-rc.4.tgz"
+    },
+    {
+      "version": "0.2.2-alpha.2",
+      "file": "releases/dsh-0.2.2-alpha.2.tgz",
+      "size_bytes": 25237,
+      "sha256": "3c8fd2338d0e89b1a72484abc22fc9f7452088a5ad8e122566065ef5a803ea7a",
+      "npm_integrity": "sha512-mdcpgF8D1eFQV8Gu3T/sYLkBwfw9h/Li0uPIxXyby1VybJgrFg8BU1Le40FiMnN+heL7k3zOMuAVe7sFq/JO4w==",
+      "integrity_verified": true,
+      "published": "2026-10-27T19:10:28.529Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.2-alpha.2.tgz"
+    },
+    {
+      "version": "0.2.1-rc.5",
+      "file": "releases/dsh-0.2.1-rc.5.tgz",
+      "size_bytes": 25131,
+      "sha256": "60987566f19e0ded1f7918c00a65c19c56ea25f5977ee0bfd5697c5c113ec4e1",
+      "npm_integrity": "sha512-WkyJZv4zl9sCAxSzRctGm58m0rilGqwR6pniBiLOz5CPDfHfDuAUicg0AAazXI7oj/Cph6/cjNTncA/rpLTXpw==",
+      "integrity_verified": true,
+      "published": "2026-10-29T14:15:23.355Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.1-rc.5.tgz"
+    },
+    {
+      "version": "0.2.2-alpha.3",
+      "file": "releases/dsh-0.2.2-alpha.3.tgz",
+      "size_bytes": 25228,
+      "sha256": "6431bf35a680cd88c4ded4d606200b89443e38c70d505b20f6f5434757a7cc29",
+      "npm_integrity": "sha512-ffV06fOgiOeIJOmA3EgPj+U6azJrsLACiscLj9t+AfM7p9p14bMzErWRhgeC8nizBTyQ2ckxkPQtj4Pqon8mGw==",
+      "integrity_verified": true,
+      "published": "2026-11-03T07:48:26.202Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.2-alpha.3.tgz"
+    },
+    {
+      "version": "0.2.2-rc.1",
+      "file": "releases/dsh-0.2.2-rc.1.tgz",
+      "size_bytes": 25197,
+      "sha256": "ad21968aed0337a326b853507a23b30eacbbec4d67ab07f3b6fde69b75b19cd6",
+      "npm_integrity": "sha512-ijR9UEVYkG15Q/Q79JzvzLBzQOQfc63VLr9n6flpwHPhr5IKn2UxthnSoto/P9l7qGd7pPvI1Ra6TW7LH3oKpg==",
+      "integrity_verified": true,
+      "published": "2026-11-04T09:20:32.310Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.2-rc.1.tgz"
+    },
+    {
+      "version": "0.2.2-rc.2",
+      "file": "releases/dsh-0.2.2-rc.2.tgz",
+      "size_bytes": 2197456,
+      "sha256": "ce895e273bd76b63ce7285fcb018ce44000d3304d251ec3dfa83ee473a8f24ea",
+      "npm_integrity": "sha512-J727r2C471x2cYXGjqZ0D9T1ZyaYQDFH/Ynx8iq+85oslM4nky5YTBnbAuTtxMhW7nhY8wuAEfjjFCQ+K6Swgw==",
+      "integrity_verified": true,
+      "published": "2026-11-12T02:16:12.076Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.2-rc.2.tgz"
+    },
+    {
+      "version": "0.2.2-rc.3",
+      "file": "releases/dsh-0.2.2-rc.3.tgz",
+      "size_bytes": 2198378,
+      "sha256": "b8f5a72660270cdded0f4c4fa0cfdc0cf851c261f09bbcf5e2bb56019bab0873",
+      "npm_integrity": "sha512-S+4oUYVKWuc1SCMMp1mpUa2llxVy0o9gIgp7TDg/Ea7PuvXVkAfnykqSH1/oDXVB+y5VzEm0QIJulo1LIB3qRg==",
+      "integrity_verified": true,
+      "published": "2026-11-13T08:05:45.455Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.2-rc.3.tgz"
+    },
+    {
+      "version": "0.2.2-rc.4",
+      "file": "releases/dsh-0.2.2-rc.4.tgz",
+      "size_bytes": 2198896,
+      "sha256": "5544f3d343131eb142f79a29c3f474c54fb8aa55e5389afe895d1e1c09730884",
+      "npm_integrity": "sha512-DRJaTWIk4ObkDOHxld+XjFgHdKzX5UApE7PjzE/Espy44m1fT4pY7LRJCMDCFD+ArIJ+Gwl1FL9g1/UlMwNvpw==",
+      "integrity_verified": true,
+      "published": "2026-11-17T17:03:03.170Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.2-rc.4.tgz"
+    },
+    {
+      "version": "0.2.2-rc.5",
+      "file": "releases/dsh-0.2.2-rc.5.tgz",
+      "size_bytes": 2201324,
+      "sha256": "67da5a3c458f46cd278e0eec6ad0e3a44e99fd13087c6f11a1b362268900a52c",
+      "npm_integrity": "sha512-cNbp12tLYLUTXaVli7zwwMjzmmEVCD1PRldg4oKtXM4+lFYckcaliMS2PU/FoThB4iAN/fKOSID0nrtRZU4Gjw==",
+      "integrity_verified": true,
+      "published": "2026-11-18T13:17:23.604Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.2-rc.5.tgz"
+    },
+    {
+      "version": "0.2.3-alpha.1",
+      "file": "releases/dsh-0.2.3-alpha.1.tgz",
+      "size_bytes": 2347542,
+      "sha256": "cbf6f22f8c621b0f3c3e9a24eb5934c0d4641db58a90562d32f377bd2ce04fb3",
+      "npm_integrity": "sha512-BSwMC5LufVp3xXGV508SCSiXA73mdIgaOYDmiwYJJy3J57tyICqYvkj1gUeqIdJzv/yZJMjsrsSmbdFIMNCm3g==",
+      "integrity_verified": true,
+      "published": "2026-11-22T03:45:26.697Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.3-alpha.1.tgz"
+    },
+    {
+      "version": "0.2.3-alpha.2",
+      "file": "releases/dsh-0.2.3-alpha.2.tgz",
+      "size_bytes": 2348956,
+      "sha256": "9900793a077ffa6c9794f7349c7c69120cd6a24dec4163837a7256167e61d250",
+      "npm_integrity": "sha512-mi5hq96nk5x6HPU6gkcHSUZEKs0/xoyd8MV7GCTDpULYlcJVIUkfn5JiNv+UAMaV22VO4VQwbLWnjkFBV5b/ig==",
+      "integrity_verified": true,
+      "published": "2026-11-22T09:57:12.419Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.3-alpha.2.tgz"
+    },
+    {
+      "version": "0.2.3-alpha.3",
+      "file": "releases/dsh-0.2.3-alpha.3.tgz",
+      "size_bytes": 2541032,
+      "sha256": "f1e2f139538f7e15fdf65880bee213171dfb60dd27e7225722d77227c18aec4c",
+      "npm_integrity": "sha512-oyhEaAD52NzCU+rCW8yTTKnMh8K1OaG0y6CEf3pY9HWslwwlnCnDkstk2WmeIi51ByTZOoROQdUBrV4VRcAttg==",
+      "integrity_verified": true,
+      "published": "2026-11-28T12:35:25.749Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.3-alpha.3.tgz"
+    },
+    {
+      "version": "0.2.3-alpha.4",
+      "file": "releases/dsh-0.2.3-alpha.4.tgz",
+      "size_bytes": 2614231,
+      "sha256": "bc058441e43841d8e1d24623ef25ef3047df46841db515556b918bcf9c622597",
+      "npm_integrity": "sha512-3kGUvztI16kWRm0ThLscWnwH5fPRJeN2I0Ajue+hiTBZPNttctUuW64nP3NpHPELADD8OZG86e6qiyBvKkoIlA==",
+      "integrity_verified": true,
+      "published": "2026-12-05T14:21:08.798Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.3-alpha.4.tgz"
+    },
+    {
+      "version": "0.3.0-alpha.1",
+      "file": "releases/dsh-0.3.0-alpha.1.tgz",
+      "size_bytes": 4758817,
+      "sha256": "7f46c8e27cb8e0f727842e88f6414448e25fc4f852c311d768d6a5dd250f7349",
+      "npm_integrity": "sha512-qP2c/OmG7lcDSorLEEegSpOmoHqdGMRdhjAV72BeW32e8u5hI2dHiO2Hy6L2SahTsvVT4QK6x9vmWruiUmj97g==",
+      "integrity_verified": true,
+      "published": "2026-12-11T14:07:07.898Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.3.0-alpha.1.tgz"
+    },
+    {
+      "version": "0.3.0-rc.1",
+      "file": "releases/dsh-0.3.0-rc.1.tgz",
+      "size_bytes": 4758770,
+      "sha256": "e1b856b5a025603c7e17a675cff8e20c1192b8b05c1f58870a9282cf8ac9ee3f",
+      "npm_integrity": "sha512-phmaf91dmom0fQ7aHhLz37fV8jl6NAbpZYCUd3/g8AJ6ifwRvly5bWRr9nzgoAFPJ/n0SGiGgJG9ksaSLmWPKA==",
+      "integrity_verified": true,
+      "published": "2026-12-12T11:59:11.336Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.3.0-rc.1.tgz"
+    },
+    {
+      "version": "0.3.0-rc.2",
+      "file": "releases/dsh-0.3.0-rc.2.tgz",
+      "size_bytes": 5854603,
+      "sha256": "ea7632ce50de572d55abd24ca347287a04d11c8b3025140a3e65281ed2bcf439",
+      "npm_integrity": "sha512-BJ0uIr5IzKTt3ngON6wwzl1SNTTmU4PMFmPO3lpaxOGgfk7Mrk765Xie+Wptmm7lK9wWVs004+iVaTmuPkAM/A==",
+      "integrity_verified": true,
+      "published": "2026-12-14T08:54:51.188Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.3.0-rc.2.tgz"
+    },
+    {
+      "version": "0.3.0-rc.3",
+      "file": "releases/dsh-0.3.0-rc.3.tgz",
+      "size_bytes": 5862828,
+      "sha256": "1a2b525d5892a1a5c76558d15d1cc599b2dae3c4fe5266e27172c3d15ddc7b8d",
+      "npm_integrity": "sha512-ASBp5S7iLwPiXq4F2ieQm7dxuXJllid2BcKgxkI2kkOUBIZBXbXblhIBP44Oes+Uq/j5189J6/nIPgcXTNPxUA==",
+      "integrity_verified": true,
+      "published": "2026-12-16T08:47:19.301Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.3.0-rc.3.tgz"
+    },
+    {
+      "version": "0.3.0-rc.4",
+      "file": "releases/dsh-0.3.0-rc.4.tgz",
+      "size_bytes": 5862840,
+      "sha256": "b4fb1d441a2249ad0fbfdadbe43962dc9361ec90186921b9c8e93d615ace8382",
+      "npm_integrity": "sha512-oFCpk2UMNSwwVECCq7HIbOD7zwg7z9CXkaDKXhUd00AdsE7fG6WFd4P32AN+qmO+uwvloK5QqHMReu1823p37Q==",
+      "integrity_verified": true,
+      "published": "2026-12-17T12:17:16.542Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.3.0-rc.4.tgz"
+    },
+    {
+      "version": "0.3.0-rc.5",
+      "file": "releases/dsh-0.3.0-rc.5.tgz",
+      "size_bytes": 5862840,
+      "sha256": "ddae093cb441714092e8c32693771e16dbaafdf4a736d9c63be2389371b247d7",
+      "npm_integrity": "sha512-EhmlJGikusfAdsk1JNXL6xZB56KL534ABYAzPFAX+/iRoiJuWrFE1ODtIp3goasOMCK6bVOShf0CNhHvO3K85g==",
+      "integrity_verified": true,
+      "published": "2026-12-23T08:53:49.713Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.3.0-rc.5.tgz"
+    },
+    {
+      "version": "0.4.0-alpha.1",
+      "file": "releases/dsh-0.4.0-alpha.1.tgz",
+      "size_bytes": 5957465,
+      "sha256": "06372b167de673d8a4a28b18168275a61d23a960167a6596e9952b206b4315c7",
+      "npm_integrity": "sha512-eKYEVAZzrTwGUa2dxWD6Gwc3jWJPj0zrnuyYVIjfkUFg+Cb6dxSsrHDDGhFjTuOzq6ZK/Y/YB+ldmkU0mr+tjw==",
+      "integrity_verified": true,
+      "published": "2026-12-23T14:38:31.628Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.4.0-alpha.1.tgz"
+    },
+    {
+      "version": "0.4.0-alpha.2",
+      "file": "releases/dsh-0.4.0-alpha.2.tgz",
+      "size_bytes": 5996924,
+      "sha256": "e958ed4da04087409024a97535e7e6496efe1ad33262826ab60e755a1e3e56de",
+      "npm_integrity": "sha512-wgXzkIR5QYz1cTr4N4a1b1sFcAD6R9KtuiUEYCROYJcQ+A396gkeP4mQUD33i/TR4JZ3OLll2qMVdWytOi0LaQ==",
+      "integrity_verified": true,
+      "published": "2026-12-26T07:37:06.735Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.4.0-alpha.2.tgz"
+    },
+    {
+      "version": "0.4.0-alpha.3",
+      "file": "releases/dsh-0.4.0-alpha.3.tgz",
+      "size_bytes": 5999234,
+      "sha256": "6aac78658e82208014b2bb815e9580236bb65bdc50e1ac06c443bc67c09fd4c0",
+      "npm_integrity": "sha512-itbtWcIQthmtRiTzQk/TZZvsLf3v3hdIkGTMwBthopS6kAp2X9Ku735bz1nrZCGvxVnxT0bnPsb2Cx8lLRRFZg==",
+      "integrity_verified": true,
+      "published": "2026-12-26T15:54:11.261Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.4.0-alpha.3.tgz"
+    },
+    {
+      "version": "0.4.0-rc.1",
+      "file": "releases/dsh-0.4.0-rc.1.tgz",
+      "size_bytes": 5999217,
+      "sha256": "eaf28241648509bf3ad284941bfa80487603cc80f654664f317a8c3d11ead6ce",
+      "npm_integrity": "sha512-Z255EeeCHrUA7b/4Wp2nR0NvlpqN/rG2Yd3Axci4/7ddnvGd/gsjLcnGjVSIEDp07eav5ZRci3g16hSOmHbJfQ==",
+      "integrity_verified": true,
+      "published": "2026-12-26T16:31:22.367Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.4.0-rc.1.tgz"
+    },
+    {
+      "version": "0.0.0-stage.1",
+      "file": "releases/dsh-0.0.0-stage.1.tgz",
+      "size_bytes": 318,
+      "sha256": "9d64cfa71042ea13f52956b7133ccec3cf76cfaf92c08acfe97480f550e9d009",
+      "npm_integrity": "sha512-hLt+m2YtUQ/sHumf2AB1D+FjdAg9tv879bffeQmciHgrE1BhppEN9YTyA4s+61DSBivS2HFYHNwNxitZJPckRA==",
+      "integrity_verified": true,
+      "published": "2026-12-27T15:02:40.837Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.0.0-stage.1.tgz"
+    },
+    {
+      "version": "0.4.0-rc.2",
+      "file": "releases/dsh-0.4.0-rc.2.tgz",
+      "size_bytes": 6000535,
+      "sha256": "133eac8e5a8d5b85da6c9d8f1c1197d0d6390f3837a6c80b3d9fc2ed28e66c07",
+      "npm_integrity": "sha512-n5YMXGD3N7V6EtogLmrHo7zGZvLMU6NbLnDn5yFBEaZAyGocSGbWIiLa/Yr0mksP9BAbniGJtEMszHIwIQPNyg==",
+      "integrity_verified": true,
+      "published": "2026-12-29T11:51:58.925Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.4.0-rc.2.tgz"
+    },
+    {
+      "version": "0.4.1-alpha.1",
+      "file": "releases/dsh-0.4.1-alpha.1.tgz",
+      "size_bytes": 6037899,
+      "sha256": "42307a853a5a604aa22c688b7c6462a57e9ad93ccf941d89dca024d6eea34c30",
+      "npm_integrity": "sha512-c6jh85kfdRFh57rfBJdpLxKWWR1tFDfA9bn38osIHqSar1j2Colc2Ji+mmRg3Nn20MYweVFSdyPkhCxpZ1rUtA==",
+      "integrity_verified": true,
+      "published": "2026-12-29T13:36:14.063Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.4.1-alpha.1.tgz"
+    }
+  ]
+}
