@@ -31,7 +31,9 @@ jobs:
         shell: pwsh
         run: |
           corepack enable
-          corepack prepare pnpm@11.28.5 --activate
+          $pm = (Get-Content src/package.json -Raw | ConvertFrom-Json).packageManager
+          if (-not $pm) { $pm = 'pnpm@11.28.5' }
+          corepack prepare $pm --activate
           pnpm --version
       - name: Write unsigned packaging config
         shell: pwsh
