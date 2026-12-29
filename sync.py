@@ -170,7 +170,7 @@ DeepSeek Harness **dsh** 所有已发布版本的离线归档镜像：npm 包 `@
 - `deepseek-harness-<版本号>-mac-arm64.dmg` — macOS Apple 芯片桌面版（如有）
 - `deepseek-harness-<版本号>-linux-x86_64.AppImage` — Linux 桌面版（如有）
 
-桌面版官方目前只有 Windows x64、macOS Apple 芯片、Linux x64 三个平台的最新版固定链接，历史版本官方不提供下载，所以本仓库从开始归档之日起保存每一版；更早的桌面版无法补齐。Intel 芯片 Mac 版官方链接长期未更新、未标注版本号，单独归档在 `desktop-macos-x64-*` 标签下。
+桌面版官方目前只有 Windows x64、macOS Apple 芯片、Linux x64 三个平台的最新版固定链接，历史版本官方不提供下载，所以本仓库从开始归档之日起保存每一版官方安装包。更早的 Windows 版已从官方源码标签自编译补齐（文件名带 `-unsigned`，无签名，安装时可能触发 SmartScreen），覆盖 0.1.5-alpha.1 起的全部版本；0.1.3-alpha.2 及更早官方还没有桌面应用，无 exe 可补。Intel 芯片 Mac 版官方链接长期未更新、未标注版本号，单独归档在 `desktop-macos-x64-*` 标签下。
 
 也可以直接用 npm 安装指定版本：
 
