@@ -97,13 +97,19 @@ jobs:
         env:
           CL: /D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS
           DSH_DESKTOP_APP_ID: com.deepseek.harness
-        run: pnpm run package:desktop:win:x64:unsigned
+        run: |
+          $scripts = (Get-Content package.json -Raw | ConvertFrom-Json).scripts
+          if ($scripts.'package:desktop:win:x64:unsigned') {
+            pnpm run package:desktop:win:x64:unsigned
+          } else {
+            pnpm --dir apps/desktop run package:win:x64 --unsigned
+          }
       - name: Upload exe to archive release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $exe = Get-ChildItem -Recurse src/apps/desktop/.desktop-build -Filter *.exe |
+          $exe = Get-ChildItem -Path src/apps/desktop/.desktop-build/targets/win-x64/unsigned-artifacts,src/apps/desktop/.desktop-build/targets/win-x64/artifacts -Filter *.exe -ErrorAction SilentlyContinue |
             Where-Object { $_.Name -like 'deepseek-harness-*' } |
             Sort-Object Length -Descending | Select-Object -First 1
           if (-not $exe) { throw 'no installer exe produced' }
