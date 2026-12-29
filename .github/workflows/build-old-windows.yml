@@ -76,20 +76,25 @@ jobs:
         shell: pwsh
         working-directory: src
         run: |
-          $f = 'apps/desktop/electron-builder.config.mjs'
-          if (Test-Path $f) {
-            $c = Get-Content $f -Raw
-            $c = $c -replace 'forceCodeSigning:\s*true', 'forceCodeSigning: false'
-            $c = $c -replace 'sign:\s*windowsSigner', 'sign: undefined'
-            $c | Set-Content -Encoding utf8 $f
-          }
-          $sign = 'apps/desktop/scripts/windows-sign.mjs'
-          if (Test-Path $sign) {
-            $c = Get-Content $sign -Raw
-            if ($c -match 'createWindowsTokenSigner') {
-              $c = $c -replace 'export function createWindowsTokenSigner\([^)]*\) \{',
-                'export function createWindowsTokenSigner() { return undefined; if (false) {'
-              $c | Set-Content -Encoding utf8 $sign
+          $scripts = (Get-Content package.json -Raw | ConvertFrom-Json).scripts
+          if (-not $scripts.'package:desktop:win:x64:unsigned') {
+            $f = 'apps/desktop/electron-builder.config.mjs'
+            if (Test-Path $f) {
+              $c = Get-Content $f -Raw
+              $c = $c -replace 'forceCodeSigning:\s*true', 'forceCodeSigning: false'
+              $c = $c -replace 'sign:\s*windowsSigner', 'sign: undefined'
+              $c | Set-Content -Encoding utf8 $f
+            }
+            $sign = 'apps/desktop/scripts/windows-sign.mjs'
+            if (Test-Path $sign) {
+              @"
+          export function scrubWindowsSigningEnvironment(environment) { return environment }
+          export function createRedactedWindowsSigningError(error) { return error }
+          export function buildWindowsSigningEnvironment(environment) { return environment }
+          export function createWindowsTokenSigner() { return undefined }
+          export async function repairDanglingAuthenticodeDirectory() {}
+          export function installWindowsNsisBootstrapSigner() {}
+          "@ | Set-Content -Encoding utf8 $sign
             }
           }
       - name: Install dependencies
