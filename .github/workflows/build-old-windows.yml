@@ -1,0 +1,64 @@
+name: Build old dsh Windows exe (unsigned, from source)
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'dsh version to build, e.g. 0.4.0-rc.1'
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout upstream source at version tag
+        uses: actions/checkout@v4
+        with:
+          repository: deepseek-ai/deepseek-harness
+          ref: dsh-v${{ inputs.version }}
+          path: src
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Enable pnpm
+        shell: pwsh
+        run: |
+          corepack enable
+          corepack prepare pnpm@11.28.5 --activate
+          pnpm --version
+      - name: Write unsigned packaging config
+        shell: pwsh
+        working-directory: src/apps/desktop
+        run: |
+          @"
+          DSH_DESKTOP_APP_ID=com.deepseek.harness
+          DSH_DESKTOP_AUTO_UPDATE_ENV=test
+          DOWNLOAD_TEST_ORIGIN=https://download.deepseek.com
+          DOWNLOAD_TEST_RELEASE_ID=0123456789abcdef0123456789abcdef
+          DSH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN=https://www.deepseek.com
+          DSH_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN=https://www.deepseek.com
+          DSH_DESKTOP_MANDATORY_UPDATE_CONFIG='{"allowedAuthOrigins":["https://www.deepseek.com"]}'
+          "@ | Set-Content -Encoding utf8 .env.windows
+      - name: Install dependencies
+        shell: pwsh
+        working-directory: src
+        run: pnpm install --frozen-lockfile
+      - name: Package Windows x64 unsigned
+        shell: pwsh
+        working-directory: src
+        run: pnpm run package:desktop:win:x64:unsigned
+      - name: Upload exe to archive release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $exe = Get-ChildItem -Recurse src/apps/desktop/.desktop-build -Filter *.exe |
+            Where-Object { $_.Name -like 'deepseek-harness-*' } |
+            Sort-Object Length -Descending | Select-Object -First 1
+          if (-not $exe) { throw 'no installer exe produced' }
+          Write-Host "built: $($exe.FullName) $($exe.Length) bytes"
+          $dest = "deepseek-harness-${{ inputs.version }}-win-x64-unsigned.exe"
+          Copy-Item $exe.FullName $dest
+          gh release upload "${{ inputs.version }}" $dest --clobber --repo "${{ github.repository }}"
