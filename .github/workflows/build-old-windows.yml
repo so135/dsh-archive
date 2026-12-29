@@ -102,7 +102,7 @@ jobs:
           if ($scripts.'package:desktop:win:x64:unsigned') {
             pnpm run package:desktop:win:x64:unsigned
           } else {
-            pnpm --dir apps/desktop run package:win:x64 --unsigned
+            pnpm --dir apps/desktop run package:win:x64
           }
       - name: Upload exe to archive release
         shell: pwsh
