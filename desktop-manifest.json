@@ -1,0 +1,44 @@
+{
+  "installers": [
+    {
+      "platform": "linux-x64",
+      "version": "0.4.0-rc.2",
+      "file": "desktop/deepseek-harness-0.4.0-rc.2-linux-x86_64.AppImage",
+      "size_bytes": 411680540,
+      "sha256": "12bd5c60a393b1cbe0fcaa2a39ce18e4ac0a82ce0524b33748fb662ee0648b4b",
+      "etag": "8eaa9ce14f9cf7ff38c72446fcbb0a58",
+      "last_modified": "Tue, 29 Dec 2026 11:40:08 GMT",
+      "source_url": "https://download.deepseek.com/desktop/dsh-latest-linux-x64.AppImage"
+    },
+    {
+      "platform": "macos-arm64",
+      "version": "0.4.0-rc.2",
+      "file": "desktop/deepseek-harness-0.4.0-rc.2-mac-arm64.dmg",
+      "size_bytes": 287481255,
+      "sha256": "5f33adf24c2a329ca035aa7aff45812478ef9a857bad1700721375e78b787633",
+      "etag": "fc2f6f9241c8f5e91eb7c37305a6deb4",
+      "last_modified": "Tue, 29 Dec 2026 11:42:28 GMT",
+      "source_url": "https://download.deepseek.com/desktop/dsh-latest-macos-arm64.dmg"
+    },
+    {
+      "platform": "macos-x64",
+      "version": null,
+      "file": "desktop/deepseek-harness-macos-x64.dmg",
+      "size_bytes": 289480824,
+      "sha256": "932c56d1c8e99f6f9b03c5c0ba71fade20c018a34029668c37522ebcf1c2a122",
+      "etag": "89064caec2a59789871b08ea2d47aebb",
+      "last_modified": "Sat, 17 Oct 2026 06:46:23 GMT",
+      "source_url": "https://download.deepseek.com/desktop/dsh-latest-macos-x64.dmg"
+    },
+    {
+      "platform": "windows-x64",
+      "version": "0.4.0-rc.2",
+      "file": "desktop/deepseek-harness-0.4.0-rc.2-win-x64.exe",
+      "size_bytes": 307806208,
+      "sha256": "19fe986c80022c0944b35fa47d26e49f60496238a3889d146a8c3ee8001d24dc",
+      "etag": "",
+      "last_modified": "Tue, 29 Dec 2026 11:38:19 GMT",
+      "source_url": "https://download.deepseek.com/desktop/dsh-latest-windows-x64.exe"
+    }
+  ]
+}

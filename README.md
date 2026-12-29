@@ -1,46 +1,55 @@
 # dsh 全部版本归档
 
-DeepSeek Harness 命令行工具 **dsh**（npm 包 `@deepseek-ai/dsh`）所有已发布版本的离线归档镜像。
+DeepSeek Harness **dsh** 所有已发布版本的离线归档镜像：npm 包 `@deepseek-ai/dsh` 的每个版本原包，加上官方桌面版安装包（Windows `.exe`、macOS `.dmg`、Linux `.AppImage`）。
 
-- **版本数量：** 63 个（截至 2026-12-29）
-- **总大小：** 84.5 MB
+- **npm 版本数量：** 63 个，共 84.5 MB
 - **当前标签：** `latest` = `0.4.0-rc.2`，`alpha` = `0.4.1-alpha.1`
-- **来源：** npm 官方 registry，每个文件都用 npm 提供的 sha512 integrity 校验通过
+- **来源：** npm 官方 registry（每个文件 sha512 integrity 校验通过）；桌面版来自官方 `download.deepseek.com`
+- **自动更新：** 定时任务每 6 小时检查一次，有新版本自动下载、上传到 Releases 并更新本页
 
 ## 怎么下载
 
-每个版本都在本仓库的 **Releases** 里，标签就是版本号（例如 `0.4.0-rc.2`），附件为 `dsh-<版本号>.tgz`，和 npm 上发布的原包完全一致。
+每个版本都在本仓库的 **Releases** 里，标签就是版本号（例如 `0.4.0-rc.2`），附件包含：
+
+- `dsh-<版本号>.tgz` — npm 原包
+- `deepseek-harness-<版本号>-win-x64.exe` — Windows 桌面版（如该版本有）
+- `deepseek-harness-<版本号>-mac-arm64.dmg` — macOS Apple 芯片桌面版（如有）
+- `deepseek-harness-<版本号>-linux-x86_64.AppImage` — Linux 桌面版（如有）
+
+桌面版官方目前只有 Windows x64、macOS Apple 芯片、Linux x64 三个平台的最新版固定链接，历史版本官方不提供下载，所以本仓库从开始归档之日起保存每一版；更早的桌面版无法补齐。Intel 芯片 Mac 版官方链接长期未更新、未标注版本号，单独归档在 `desktop-macos-x64-*` 标签下。
 
 也可以直接用 npm 安装指定版本：
 
 ```bash
 npm install -g @deepseek-ai/dsh@0.4.0-rc.2
-# 或者免安装运行
 npx @deepseek-ai/dsh@0.4.0-rc.2 --version
+npm install -g ./dsh-0.4.0-rc.2.tgz   # 从本仓库下载的包本地安装
 ```
 
-从本仓库下载的 `.tgz` 本地安装：
+## 已归档的桌面版安装包
 
-```bash
-npm install -g ./dsh-0.4.0-rc.2.tgz
-```
+| 平台 | 版本 | 大小 | 文件名 |
+| --- | --- | --- | --- |
+| linux-x64 | `0.4.0-rc.2` | 393 MB | `deepseek-harness-0.4.0-rc.2-linux-x86_64.AppImage` |
+| macos-arm64 | `0.4.0-rc.2` | 274 MB | `deepseek-harness-0.4.0-rc.2-mac-arm64.dmg` |
+| macos-x64 | `未知（官方未标注）` | 276 MB | `deepseek-harness-macos-x64.dmg` |
+| windows-x64 | `0.4.0-rc.2` | 294 MB | `deepseek-harness-0.4.0-rc.2-win-x64.exe` |
 
 ## 校验文件
 
-仓库根目录有 `SHA256SUMS` 和 `manifest.json`（含每个版本的发布时间、大小、sha256 和 npm integrity）：
+仓库根目录有 `SHA256SUMS`、`manifest.json`（npm 版本清单）和 `desktop-manifest.json`（桌面版清单）：
 
 ```bash
 sha256sum -c SHA256SUMS
 ```
 
-## 更新归档
+## 手动更新归档
 
 ```bash
-python3 download_all.py   # 增量下载 npm 上新发布的版本并重新生成 manifest
-./upload_releases.sh      # 把本地还没有的版本补传到 GitHub Releases（需要 gh 已登录）
+python3 sync.py   # 检查并下载新版本、上传 Releases、更新清单并推送（需要 gh 已登录）
 ```
 
-## 版本列表
+## npm 版本列表
 
 | 版本 | 发布日期 | 大小 | SHA256（前16位） |
 | --- | --- | --- | --- |
