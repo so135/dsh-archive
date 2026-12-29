@@ -45,7 +45,7 @@ jobs:
             DOWNLOAD_TEST_RELEASE_ID = '0123456789abcdef0123456789abcdef'
             DSH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN = 'https://www.deepseek.com'
             DSH_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN = 'https://www.deepseek.com'
-            DSH_DESKTOP_MANDATORY_UPDATE_CONFIG = "'{\"allowedAuthOrigins\":[\"https://www.deepseek.com\"]}'"
+            DSH_DESKTOP_MANDATORY_UPDATE_CONFIG = '''{"allowedAuthOrigins":["https://www.deepseek.com"]}'''
           }
           if (Test-Path .env.windows.example) {
             $keys = Get-Content .env.windows.example |
