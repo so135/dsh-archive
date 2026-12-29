@@ -2,14 +2,19 @@ name: Build old dsh Windows exe (unsigned, from source)
 on:
   workflow_dispatch:
     inputs:
-      version:
-        description: 'dsh version to build, e.g. 0.4.0-rc.1'
+      versions:
+        description: 'JSON array of dsh versions, e.g. ["0.4.0-rc.1"]'
         required: true
         type: string
 permissions:
   contents: write
 jobs:
   build:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        version: ${{ fromJSON(inputs.versions) }}
     runs-on: windows-latest
     timeout-minutes: 120
     steps:
@@ -17,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: deepseek-ai/deepseek-harness
-          ref: dsh-v${{ inputs.version }}
+          ref: dsh-v${{ matrix.version }}
           path: src
       - uses: actions/setup-node@v4
         with:
@@ -61,6 +66,6 @@ jobs:
             Sort-Object Length -Descending | Select-Object -First 1
           if (-not $exe) { throw 'no installer exe produced' }
           Write-Host "built: $($exe.FullName) $($exe.Length) bytes"
-          $dest = "deepseek-harness-${{ inputs.version }}-win-x64-unsigned.exe"
+          $dest = "deepseek-harness-${{ matrix.version }}-win-x64-unsigned.exe"
           Copy-Item $exe.FullName $dest
-          gh release upload "${{ inputs.version }}" $dest --clobber --repo "${{ github.repository }}"
+          gh release upload "${{ matrix.version }}" $dest --clobber --repo "${{ github.repository }}"
