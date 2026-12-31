@@ -2,11 +2,11 @@
 """Sync dsh archive: npm tarballs (all versions) + official desktop installers.
 
 Downloads anything new, verifies npm integrity, updates manifest.json /
-desktop-manifest.json / SHA256SUMS / README.md, uploads new files to
+desktop-manifest.json / SHA256SUMS / version.json / README.md, uploads new files to
 GitHub Releases (tag = version), commits and pushes repo changes.
 Prints a summary; exits 0 whether or not there was anything new.
 """
-import base64, hashlib, json, pathlib, re, subprocess, sys, urllib.request
+import base64, hashlib, json, pathlib, re, subprocess, sys, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent
 REL = ROOT / "releases"
@@ -131,7 +131,7 @@ def main():
 
     # --- commit & push if changed ---
     subprocess.run(["git", "add", "README.md", "manifest.json", "desktop-manifest.json",
-                    "SHA256SUMS", "download_all.py", "sync.py", "upload_releases.sh", ".gitignore"],
+                    "SHA256SUMS", "version.json", "download_all.py", "sync.py", "upload_releases.sh", ".gitignore"],
                    cwd=ROOT, check=True)
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode != 0:
         msg = "Sync dsh archive: " + (", ".join(new_items) if new_items else "metadata update")
@@ -143,72 +143,89 @@ def main():
     print("NEW_ITEMS:", json.dumps(new_items, ensure_ascii=False), flush=True)
 
 def write_readme(m, desk):
-    rows = []
-    for v in reversed(m["versions"]):
-        mb = v["size_bytes"] / 1024 / 1024
-        size = f"{mb:.2f} MB" if mb >= 0.1 else f"{v['size_bytes'] / 1024:.1f} KB"
-        rows.append(f"| `{v['version']}` | {(v['published'] or '')[:10]} | {size} | `{v['sha256'][:16]}…` |")
-    desk_rows = []
+    """Write version.json + README.md in history-versions style:
+    one table per platform, newest first, direct download URL per row.
+    Entries already in version.json that this sync does not generate
+    (e.g. self-built unsigned Windows builds) are preserved."""
+    dates = {v["version"]: (v["published"] or "")[:10] for v in m["versions"]}
+
+    def dl(tag, filename):
+        return ("https://github.com/so135/dsh-archive/releases/download/"
+                + urllib.parse.quote(tag, safe="") + "/" + filename)
+
+    generated = []
+    for v in m["versions"]:
+        generated.append({
+            "name": f"dsh {v['version']} for npm", "version": v["version"],
+            "platform": "npm", "publish_date": dates[v["version"]],
+            "url": dl(v["version"], f"dsh-{v['version']}.tgz")})
+    desk_labels = {
+        "windows-x64": ("Windows", "dsh {v} for Windows"),
+        "macos-arm64": ("macOS", "dsh {v} for macOS arm64"),
+        "macos-x64": ("macOS", "dsh {v} for macOS x64"),
+        "linux-x64": ("Linux", "dsh {v} for Linux"),
+    }
+    months = {m: i + 1 for i, m in enumerate(
+        ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+         "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])}
     for d in desk["installers"]:
-        desk_rows.append(f"| {d['platform']} | `{d['version'] or '未知（官方未标注）'}` | {d['size_bytes'] / 1024 / 1024:.0f} MB | `{pathlib.Path(d['file']).name}` |")
-    total = sum(v["size_bytes"] for v in m["versions"]) / 1024 / 1024
-    readme = f"""# dsh 全部版本归档
+        platform, label = desk_labels[d["platform"]]
+        version = d.get("version")
+        filename = pathlib.Path(d["file"]).name
+        if version:
+            name = label.format(v=version)
+            tag = version
+            date = dates.get(version, "")
+        else:
+            name = "dsh for macOS x64（官方未标注版本）"
+            tag = f"desktop-{d['platform']}-{(d.get('last_modified') or '')[:16].replace(' ', '-')}"
+            lm = re.search(r"(\d{2}) (\w{3}) (\d{4})", d.get("last_modified") or "")
+            date = f"{lm.group(3)}-{months[lm.group(2)]:02d}-{lm.group(1)}" if lm else ""
+        generated.append({"name": name, "version": version, "platform": platform,
+                          "publish_date": date, "url": dl(tag, filename)})
 
-DeepSeek Harness **dsh** 所有已发布版本的离线归档镜像：npm 包 `@deepseek-ai/dsh` 的每个版本原包，加上官方桌面版安装包（Windows `.exe`、macOS `.dmg`、Linux `.AppImage`）。
+    version_path = ROOT / "version.json"
+    existing = []
+    if version_path.exists():
+        try:
+            existing = json.loads(version_path.read_text())
+        except Exception:
+            existing = []
+    generated_urls = {e["url"] for e in generated}
+    entries = generated + [e for e in existing if e.get("url") not in generated_urls]
+    entries.sort(key=lambda e: (e.get("publish_date") or "", e.get("name") or ""),
+                 reverse=True)
+    version_path.write_text(json.dumps(entries, indent=2, ensure_ascii=False) + "\n")
 
-- **npm 版本数量：** {m['version_count']} 个，共 {total:.1f} MB
-- **当前标签：** `latest` = `{m['dist_tags'].get('latest')}`，`alpha` = `{m['dist_tags'].get('alpha')}`
-- **来源：** npm 官方 registry（每个文件 sha512 integrity 校验通过）；桌面版来自官方 `download.deepseek.com`
-- **自动更新：** 定时任务每 6 小时检查一次，有新版本自动下载、上传到 Releases 并更新本页
+    sections = []
+    for platform in ["Windows", "macOS", "Linux", "npm"]:
+        rows = [f"| {e['name']} | ({e['publish_date']}) | {e['url']} |"
+                for e in entries if e["platform"] == platform]
+        sections.append(f"## {platform}平台\n\n"
+                        "| 软件版本 | 发布日期 | 下载地址 |\n"
+                        "| --- | --- | --- |\n" + "\n".join(rows))
+    latest = m["dist_tags"].get("latest")
+    readme = f"""# [dsh 历史版本](https://www.npmjs.com/package/@deepseek-ai/dsh)
 
-## 怎么下载
+dsh 历史版本
 
-每个版本都在本仓库的 **Releases** 里，标签就是版本号（例如 `0.4.0-rc.2`），附件包含：
+DeepSeek Harness dsh 历史版本下载地址，npm 包来自官方 registry，桌面版来自官方 download.deepseek.com，旧版 Windows 为官方源码自编译（文件名带 `-unsigned`，无签名，安装时可能触发 SmartScreen）
 
-- `dsh-<版本号>.tgz` — npm 原包
-- `deepseek-harness-<版本号>-win-x64.exe` — Windows 桌面版（如该版本有）
-- `deepseek-harness-<版本号>-mac-arm64.dmg` — macOS Apple 芯片桌面版（如有）
-- `deepseek-harness-<版本号>-linux-x86_64.AppImage` — Linux 桌面版（如有）
+平台：[Windows](#windows平台) · [macOS](#macos平台) · [Linux](#linux平台) · [npm](#npm平台)
 
-桌面版官方目前只有 Windows x64、macOS Apple 芯片、Linux x64 三个平台的最新版固定链接，历史版本官方不提供下载，所以本仓库从开始归档之日起保存每一版官方安装包。更早的 Windows 版已从官方源码标签自编译补齐（文件名带 `-unsigned`，无签名，安装时可能触发 SmartScreen），覆盖 0.1.5-alpha.1 起的全部版本；0.1.3-alpha.2 及更早官方还没有桌面应用，无 exe 可补。Intel 芯片 Mac 版官方链接长期未更新、未标注版本号，单独归档在 `desktop-macos-x64-*` 标签下。
+相关项目
 
-也可以直接用 npm 安装指定版本：
+[dsh-purge 备份](https://github.com/so135/dsh-purge)
 
-```bash
-npm install -g @deepseek-ai/dsh@0.4.0-rc.2
-npx @deepseek-ai/dsh@0.4.0-rc.2 --version
-npm install -g ./dsh-0.4.0-rc.2.tgz   # 从本仓库下载的包本地安装
-```
-
-## 已归档的桌面版安装包
-
-| 平台 | 版本 | 大小 | 文件名 |
-| --- | --- | --- | --- |
-{chr(10).join(desk_rows) if desk_rows else '| - | - | - | 暂无 |'}
-
-## 校验文件
-
-仓库根目录有 `SHA256SUMS`、`manifest.json`（npm 版本清单）和 `desktop-manifest.json`（桌面版清单）：
-
-```bash
-sha256sum -c SHA256SUMS
-```
-
-## 手动更新归档
-
-```bash
-python3 sync.py   # 检查并下载新版本、上传 Releases、更新清单并推送（需要 gh 已登录）
-```
-
-## npm 版本列表
-
-| 版本 | 发布日期 | 大小 | SHA256（前16位） |
-| --- | --- | --- | --- |
-{chr(10).join(rows)}
+{(chr(10) * 2).join(sections)}
 
 ## 说明
 
-本仓库只是 dsh 发布包的归档镜像，方便离线保存和回退到任意历史版本。dsh 本体由 DeepSeek 开发，版权归原作者所有；使用前请留意上游项目的许可与安全说明，alpha / rc 版本可能包含不兼容变更，不建议用于生产环境。
+- 共归档 {m['version_count']} 个 npm 版本，当前 `latest` = `{latest}`，`alpha` = `{m['dist_tags'].get('alpha')}`；定时任务每 6 小时检查一次，有新版本自动下载、上传到 Releases 并更新本页
+- macOS / Linux 桌面版官方只提供最新版固定链接，历史版本官方不提供下载，本仓库从开始归档之日起保存每一版；0.1.3-alpha.2 及更早官方还没有桌面应用，无桌面版可下
+- 也可以直接用 npm 安装指定版本：`npm install -g @deepseek-ai/dsh@{latest}`
+- 校验文件：仓库根目录有 `SHA256SUMS`、`manifest.json`（npm 版本清单）、`desktop-manifest.json`（桌面版清单）和 `version.json`（全部下载地址清单）
+- 本仓库只是 dsh 发布包的归档镜像，方便离线保存和回退到任意历史版本。dsh 本体由 DeepSeek 开发，版权归原作者所有；alpha / rc 版本可能包含不兼容变更，不建议用于生产环境
 """
     (ROOT / "README.md").write_text(readme)
 

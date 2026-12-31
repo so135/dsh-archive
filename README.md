@@ -1,122 +1,151 @@
-# dsh 全部版本归档
+# [dsh 历史版本](https://www.npmjs.com/package/@deepseek-ai/dsh)
 
-DeepSeek Harness **dsh** 所有已发布版本的离线归档镜像：npm 包 `@deepseek-ai/dsh` 的每个版本原包，加上官方桌面版安装包（Windows `.exe`、macOS `.dmg`、Linux `.AppImage`）。
+dsh 历史版本
 
-- **npm 版本数量：** 63 个，共 84.5 MB
-- **当前标签：** `latest` = `0.4.0-rc.2`，`alpha` = `0.4.1-alpha.1`
-- **来源：** npm 官方 registry（每个文件 sha512 integrity 校验通过）；桌面版来自官方 `download.deepseek.com`
-- **自动更新：** 定时任务每 6 小时检查一次，有新版本自动下载、上传到 Releases 并更新本页
+DeepSeek Harness dsh 历史版本下载地址，npm 包来自官方 registry，桌面版来自官方 download.deepseek.com，旧版 Windows 为官方源码自编译（文件名带 `-unsigned`，无签名，安装时可能触发 SmartScreen）
 
-## 怎么下载
+平台：[Windows](#windows平台) · [macOS](#macos平台) · [Linux](#linux平台) · [npm](#npm平台)
 
-每个版本都在本仓库的 **Releases** 里，标签就是版本号（例如 `0.4.0-rc.2`），附件包含：
+相关项目
 
-- `dsh-<版本号>.tgz` — npm 原包
-- `deepseek-harness-<版本号>-win-x64.exe` — Windows 桌面版（如该版本有）
-- `deepseek-harness-<版本号>-mac-arm64.dmg` — macOS Apple 芯片桌面版（如有）
-- `deepseek-harness-<版本号>-linux-x86_64.AppImage` — Linux 桌面版（如有）
+[dsh-purge 备份](https://github.com/so135/dsh-purge)
 
-桌面版官方目前只有 Windows x64、macOS Apple 芯片、Linux x64 三个平台的最新版固定链接，历史版本官方不提供下载，所以本仓库从开始归档之日起保存每一版官方安装包。更早的 Windows 版已从官方源码标签自编译补齐（文件名带 `-unsigned`，无签名，安装时可能触发 SmartScreen），覆盖 0.1.5-alpha.1 起的全部版本；0.1.3-alpha.2 及更早官方还没有桌面应用，无 exe 可补。Intel 芯片 Mac 版官方链接长期未更新、未标注版本号，单独归档在 `desktop-macos-x64-*` 标签下。
+## Windows平台
 
-也可以直接用 npm 安装指定版本：
+| 软件版本 | 发布日期 | 下载地址 |
+| --- | --- | --- |
+| dsh 0.4.1-alpha.1 for Windows | (2026-12-29) | https://github.com/so135/dsh-archive/releases/download/0.4.1-alpha.1/deepseek-harness-0.4.1-alpha.1-win-x64-unsigned.exe |
+| dsh 0.4.0-rc.2 for Windows | (2026-12-29) | https://github.com/so135/dsh-archive/releases/download/0.4.0-rc.2/deepseek-harness-0.4.0-rc.2-win-x64.exe |
+| dsh 0.4.0-rc.1 for Windows | (2026-12-26) | https://github.com/so135/dsh-archive/releases/download/0.4.0-rc.1/deepseek-harness-0.4.0-rc.1-win-x64-unsigned.exe |
+| dsh 0.4.0-alpha.3 for Windows | (2026-12-26) | https://github.com/so135/dsh-archive/releases/download/0.4.0-alpha.3/deepseek-harness-0.4.0-alpha.3-win-x64-unsigned.exe |
+| dsh 0.4.0-alpha.2 for Windows | (2026-12-26) | https://github.com/so135/dsh-archive/releases/download/0.4.0-alpha.2/deepseek-harness-0.4.0-alpha.2-win-x64-unsigned.exe |
+| dsh 0.4.0-alpha.1 for Windows | (2026-12-23) | https://github.com/so135/dsh-archive/releases/download/0.4.0-alpha.1/deepseek-harness-0.4.0-alpha.1-win-x64-unsigned.exe |
+| dsh 0.3.0-rc.5 for Windows | (2026-12-23) | https://github.com/so135/dsh-archive/releases/download/0.3.0-rc.5/deepseek-harness-0.3.0-rc.5-win-x64-unsigned.exe |
+| dsh 0.3.0-rc.4 for Windows | (2026-12-17) | https://github.com/so135/dsh-archive/releases/download/0.3.0-rc.4/deepseek-harness-0.3.0-rc.4-win-x64-unsigned.exe |
+| dsh 0.3.0-rc.3 for Windows | (2026-12-16) | https://github.com/so135/dsh-archive/releases/download/0.3.0-rc.3/deepseek-harness-0.3.0-rc.3-win-x64-unsigned.exe |
+| dsh 0.3.0-rc.2 for Windows | (2026-12-14) | https://github.com/so135/dsh-archive/releases/download/0.3.0-rc.2/deepseek-harness-0.3.0-rc.2-win-x64-unsigned.exe |
+| dsh 0.3.0-rc.1 for Windows | (2026-12-12) | https://github.com/so135/dsh-archive/releases/download/0.3.0-rc.1/deepseek-harness-0.3.0-rc.1-win-x64-unsigned.exe |
+| dsh 0.3.0-alpha.1 for Windows | (2026-12-11) | https://github.com/so135/dsh-archive/releases/download/0.3.0-alpha.1/deepseek-harness-0.3.0-alpha.1-win-x64-unsigned.exe |
+| dsh 0.2.3-alpha.4 for Windows | (2026-12-05) | https://github.com/so135/dsh-archive/releases/download/0.2.3-alpha.4/deepseek-harness-0.2.3-alpha.4-win-x64-unsigned.exe |
+| dsh 0.2.3-alpha.3 for Windows | (2026-11-28) | https://github.com/so135/dsh-archive/releases/download/0.2.3-alpha.3/deepseek-harness-0.2.3-alpha.3-win-x64-unsigned.exe |
+| dsh 0.2.3-alpha.2 for Windows | (2026-11-22) | https://github.com/so135/dsh-archive/releases/download/0.2.3-alpha.2/deepseek-harness-0.2.3-alpha.2-win-x64-unsigned.exe |
+| dsh 0.2.3-alpha.1 for Windows | (2026-11-22) | https://github.com/so135/dsh-archive/releases/download/0.2.3-alpha.1/deepseek-harness-0.2.3-alpha.1-win-x64-unsigned.exe |
+| dsh 0.2.2-rc.5 for Windows | (2026-11-18) | https://github.com/so135/dsh-archive/releases/download/0.2.2-rc.5/deepseek-harness-0.2.2-rc.5-win-x64-unsigned.exe |
+| dsh 0.2.2-rc.4 for Windows | (2026-11-17) | https://github.com/so135/dsh-archive/releases/download/0.2.2-rc.4/deepseek-harness-0.2.2-rc.4-win-x64-unsigned.exe |
+| dsh 0.2.2-rc.3 for Windows | (2026-11-13) | https://github.com/so135/dsh-archive/releases/download/0.2.2-rc.3/deepseek-harness-0.2.2-rc.3-win-x64-unsigned.exe |
+| dsh 0.2.2-rc.2 for Windows | (2026-11-12) | https://github.com/so135/dsh-archive/releases/download/0.2.2-rc.2/deepseek-harness-0.2.2-rc.2-win-x64-unsigned.exe |
+| dsh 0.2.2-rc.1 for Windows | (2026-11-04) | https://github.com/so135/dsh-archive/releases/download/0.2.2-rc.1/deepseek-harness-0.2.2-rc.1-win-x64-unsigned.exe |
+| dsh 0.2.2-alpha.3 for Windows | (2026-11-03) | https://github.com/so135/dsh-archive/releases/download/0.2.2-alpha.3/deepseek-harness-0.2.2-alpha.3-win-x64-unsigned.exe |
+| dsh 0.2.1-rc.5 for Windows | (2026-10-29) | https://github.com/so135/dsh-archive/releases/download/0.2.1-rc.5/deepseek-harness-0.2.1-rc.5-win-x64-unsigned.exe |
+| dsh 0.2.2-alpha.2 for Windows | (2026-10-27) | https://github.com/so135/dsh-archive/releases/download/0.2.2-alpha.2/deepseek-harness-0.2.2-alpha.2-win-x64-unsigned.exe |
+| dsh 0.2.1-rc.4 for Windows | (2026-10-26) | https://github.com/so135/dsh-archive/releases/download/0.2.1-rc.4/deepseek-harness-0.2.1-rc.4-win-x64-unsigned.exe |
+| dsh 0.2.1-rc.3 for Windows | (2026-10-23) | https://github.com/so135/dsh-archive/releases/download/0.2.1-rc.3/deepseek-harness-0.2.1-rc.3-win-x64-unsigned.exe |
+| dsh 0.2.1-rc.2 for Windows | (2026-10-17) | https://github.com/so135/dsh-archive/releases/download/0.2.1-rc.2/deepseek-harness-0.2.1-rc.2-win-x64-unsigned.exe |
+| dsh 0.2.1-rc.1 for Windows | (2026-10-17) | https://github.com/so135/dsh-archive/releases/download/0.2.1-rc.1/deepseek-harness-0.2.1-rc.1-win-x64-unsigned.exe |
+| dsh 0.2.1-alpha.5 for Windows | (2026-10-16) | https://github.com/so135/dsh-archive/releases/download/0.2.1-alpha.5/deepseek-harness-0.2.1-alpha.5-win-x64-unsigned.exe |
+| dsh 0.2.1-alpha.4 for Windows | (2026-10-15) | https://github.com/so135/dsh-archive/releases/download/0.2.1-alpha.4/deepseek-harness-0.2.1-alpha.4-win-x64-unsigned.exe |
+| dsh 0.2.1-alpha.3 for Windows | (2026-10-14) | https://github.com/so135/dsh-archive/releases/download/0.2.1-alpha.3/deepseek-harness-0.2.1-alpha.3-win-x64-unsigned.exe |
+| dsh 0.2.1-alpha.2 for Windows | (2026-10-09) | https://github.com/so135/dsh-archive/releases/download/0.2.1-alpha.2/deepseek-harness-0.2.1-alpha.2-win-x64-unsigned.exe |
+| dsh 0.2.1-alpha.1 for Windows | (2026-10-03) | https://github.com/so135/dsh-archive/releases/download/0.2.1-alpha.1/deepseek-harness-0.2.1-alpha.1-win-x64-unsigned.exe |
+| dsh 0.2.0-rc.2 for Windows | (2026-09-29) | https://github.com/so135/dsh-archive/releases/download/0.2.0-rc.2/deepseek-harness-0.2.0-rc.2-win-x64-unsigned.exe |
+| dsh 0.2.0-rc.1 for Windows | (2026-09-28) | https://github.com/so135/dsh-archive/releases/download/0.2.0-rc.1/deepseek-harness-0.2.0-rc.1-win-x64-unsigned.exe |
+| dsh 0.1.7-rc.2 for Windows | (2026-09-24) | https://github.com/so135/dsh-archive/releases/download/0.1.7-rc.2/deepseek-harness-0.1.7-rc.2-win-x64-unsigned.exe |
+| dsh 0.1.7-rc.1 for Windows | (2026-09-23) | https://github.com/so135/dsh-archive/releases/download/0.1.7-rc.1/deepseek-harness-0.1.7-rc.1-win-x64-unsigned.exe |
+| dsh 0.1.7-alpha.2 for Windows | (2026-09-22) | https://github.com/so135/dsh-archive/releases/download/0.1.7-alpha.2/deepseek-harness-0.1.7-alpha.2-win-x64-unsigned.exe |
+| dsh 0.1.7-alpha.1 for Windows | (2026-09-22) | https://github.com/so135/dsh-archive/releases/download/0.1.7-alpha.1/deepseek-harness-0.1.7-alpha.1-win-x64-unsigned.exe |
+| dsh 0.1.5-rc.3 for Windows | (2026-09-22) | https://github.com/so135/dsh-archive/releases/download/0.1.5-rc.3/deepseek-harness-0.1.5-rc.3-win-x64-unsigned.exe |
+| dsh 0.1.6-alpha.2 for Windows | (2026-09-17) | https://github.com/so135/dsh-archive/releases/download/0.1.6-alpha.2/deepseek-harness-0.1.6-alpha.2-win-x64-unsigned.exe |
+| dsh 0.1.6-alpha.1 for Windows | (2026-09-15) | https://github.com/so135/dsh-archive/releases/download/0.1.6-alpha.1/deepseek-harness-0.1.6-alpha.1-win-x64-unsigned.exe |
+| dsh 0.1.5-rc.2 for Windows | (2026-09-10) | https://github.com/so135/dsh-archive/releases/download/0.1.5-rc.2/deepseek-harness-0.1.5-rc.2-win-x64-unsigned.exe |
+| dsh 0.1.5-rc.1 for Windows | (2026-09-10) | https://github.com/so135/dsh-archive/releases/download/0.1.5-rc.1/deepseek-harness-0.1.5-rc.1-win-x64-unsigned.exe |
+| dsh 0.1.5-alpha.2 for Windows | (2026-09-09) | https://github.com/so135/dsh-archive/releases/download/0.1.5-alpha.2/deepseek-harness-0.1.5-alpha.2-win-x64-unsigned.exe |
+| dsh 0.1.5-alpha.1 for Windows | (2026-09-08) | https://github.com/so135/dsh-archive/releases/download/0.1.5-alpha.1/deepseek-harness-0.1.5-alpha.1-win-x64-unsigned.exe |
 
-```bash
-npm install -g @deepseek-ai/dsh@0.4.0-rc.2
-npx @deepseek-ai/dsh@0.4.0-rc.2 --version
-npm install -g ./dsh-0.4.0-rc.2.tgz   # 从本仓库下载的包本地安装
-```
+## macOS平台
 
-## 已归档的桌面版安装包
+| 软件版本 | 发布日期 | 下载地址 |
+| --- | --- | --- |
+| dsh 0.4.0-rc.2 for macOS arm64 | (2026-12-29) | https://github.com/so135/dsh-archive/releases/download/0.4.0-rc.2/deepseek-harness-0.4.0-rc.2-mac-arm64.dmg |
+| dsh for macOS x64（官方未标注版本） | (2026-10-17) | https://github.com/so135/dsh-archive/releases/download/desktop-macos-x64-Sat%2C-17-Oct-2026/deepseek-harness-macos-x64.dmg |
 
-| 平台 | 版本 | 大小 | 文件名 |
-| --- | --- | --- | --- |
-| linux-x64 | `0.4.0-rc.2` | 393 MB | `deepseek-harness-0.4.0-rc.2-linux-x86_64.AppImage` |
-| macos-arm64 | `0.4.0-rc.2` | 274 MB | `deepseek-harness-0.4.0-rc.2-mac-arm64.dmg` |
-| macos-x64 | `未知（官方未标注）` | 276 MB | `deepseek-harness-macos-x64.dmg` |
-| windows-x64 | `0.4.0-rc.2` | 299 MB | `deepseek-harness-0.4.0-rc.2-win-x64.exe` |
+## Linux平台
 
-## 校验文件
+| 软件版本 | 发布日期 | 下载地址 |
+| --- | --- | --- |
+| dsh 0.4.0-rc.2 for Linux | (2026-12-29) | https://github.com/so135/dsh-archive/releases/download/0.4.0-rc.2/deepseek-harness-0.4.0-rc.2-linux-x86_64.AppImage |
 
-仓库根目录有 `SHA256SUMS`、`manifest.json`（npm 版本清单）和 `desktop-manifest.json`（桌面版清单）：
+## npm平台
 
-```bash
-sha256sum -c SHA256SUMS
-```
-
-## 手动更新归档
-
-```bash
-python3 sync.py   # 检查并下载新版本、上传 Releases、更新清单并推送（需要 gh 已登录）
-```
-
-## npm 版本列表
-
-| 版本 | 发布日期 | 大小 | SHA256（前16位） |
-| --- | --- | --- | --- |
-| `0.4.1-alpha.1` | 2026-12-29 | 5.76 MB | `42307a853a5a604a…` |
-| `0.4.0-rc.2` | 2026-12-29 | 5.72 MB | `133eac8e5a8d5b85…` |
-| `0.0.0-stage.1` | 2026-12-27 | 0.3 KB | `9d64cfa71042ea13…` |
-| `0.4.0-rc.1` | 2026-12-26 | 5.72 MB | `eaf28241648509bf…` |
-| `0.4.0-alpha.3` | 2026-12-26 | 5.72 MB | `6aac78658e822080…` |
-| `0.4.0-alpha.2` | 2026-12-26 | 5.72 MB | `e958ed4da0408740…` |
-| `0.4.0-alpha.1` | 2026-12-23 | 5.68 MB | `06372b167de673d8…` |
-| `0.3.0-rc.5` | 2026-12-23 | 5.59 MB | `ddae093cb4417140…` |
-| `0.3.0-rc.4` | 2026-12-17 | 5.59 MB | `b4fb1d441a2249ad…` |
-| `0.3.0-rc.3` | 2026-12-16 | 5.59 MB | `1a2b525d5892a1a5…` |
-| `0.3.0-rc.2` | 2026-12-14 | 5.58 MB | `ea7632ce50de572d…` |
-| `0.3.0-rc.1` | 2026-12-12 | 4.54 MB | `e1b856b5a025603c…` |
-| `0.3.0-alpha.1` | 2026-12-11 | 4.54 MB | `7f46c8e27cb8e0f7…` |
-| `0.2.3-alpha.4` | 2026-12-05 | 2.49 MB | `bc058441e43841d8…` |
-| `0.2.3-alpha.3` | 2026-11-28 | 2.42 MB | `f1e2f139538f7e15…` |
-| `0.2.3-alpha.2` | 2026-11-22 | 2.24 MB | `9900793a077ffa6c…` |
-| `0.2.3-alpha.1` | 2026-11-22 | 2.24 MB | `cbf6f22f8c621b0f…` |
-| `0.2.2-rc.5` | 2026-11-18 | 2.10 MB | `67da5a3c458f46cd…` |
-| `0.2.2-rc.4` | 2026-11-17 | 2.10 MB | `5544f3d343131eb1…` |
-| `0.2.2-rc.3` | 2026-11-13 | 2.10 MB | `b8f5a72660270cdd…` |
-| `0.2.2-rc.2` | 2026-11-12 | 2.10 MB | `ce895e273bd76b63…` |
-| `0.2.2-rc.1` | 2026-11-04 | 24.6 KB | `ad21968aed0337a3…` |
-| `0.2.2-alpha.3` | 2026-11-03 | 24.6 KB | `6431bf35a680cd88…` |
-| `0.2.1-rc.5` | 2026-10-29 | 24.5 KB | `60987566f19e0ded…` |
-| `0.2.2-alpha.2` | 2026-10-27 | 24.6 KB | `3c8fd2338d0e89b1…` |
-| `0.2.1-rc.4` | 2026-10-26 | 24.5 KB | `1fddead34d3c943b…` |
-| `0.2.1-rc.3` | 2026-10-23 | 24.5 KB | `9a8f9493bfab8218…` |
-| `0.2.1-rc.2` | 2026-10-17 | 24.5 KB | `40e3d025c0240c43…` |
-| `0.2.1-rc.1` | 2026-10-17 | 24.5 KB | `6d0c6fe8ad0c2179…` |
-| `0.2.1-alpha.5` | 2026-10-16 | 24.6 KB | `fcc433f9a35627a2…` |
-| `0.2.1-alpha.4` | 2026-10-15 | 24.6 KB | `9f4fe0f466d7699d…` |
-| `0.2.1-alpha.3` | 2026-10-14 | 24.5 KB | `0b2ff7b8c9dbf4c0…` |
-| `0.2.1-alpha.2` | 2026-10-09 | 23.9 KB | `e4cad394413d6af9…` |
-| `0.2.1-alpha.1` | 2026-10-03 | 23.7 KB | `857f93aa6c85cbd9…` |
-| `0.2.0-rc.2` | 2026-09-29 | 23.7 KB | `bd27847c445cd68a…` |
-| `0.2.0-rc.1` | 2026-09-28 | 22.8 KB | `ceb66bebe8117044…` |
-| `0.1.7-rc.2` | 2026-09-24 | 22.8 KB | `5f2da7272d9485ab…` |
-| `0.1.7-rc.1` | 2026-09-23 | 22.6 KB | `efc7f91923ae5e7b…` |
-| `0.1.7-alpha.2` | 2026-09-22 | 21.5 KB | `e19ae853b95f0924…` |
-| `0.1.7-alpha.1` | 2026-09-22 | 21.5 KB | `fa564da5a777a5d4…` |
-| `0.1.5-rc.3` | 2026-09-22 | 16.2 KB | `4977d29233a5928a…` |
-| `0.1.6-alpha.2` | 2026-09-17 | 20.2 KB | `a3c14d175c051023…` |
-| `0.1.6-alpha.1` | 2026-09-15 | 17.0 KB | `f4afd013da74989c…` |
-| `0.1.5-rc.2` | 2026-09-10 | 16.2 KB | `f4c54839d69e82bf…` |
-| `0.1.5-rc.1` | 2026-09-10 | 16.2 KB | `1a79719f1c763918…` |
-| `0.1.5-alpha.2` | 2026-09-09 | 16.2 KB | `758e7c8dbeb29215…` |
-| `0.1.5-alpha.1` | 2026-09-08 | 16.2 KB | `c75e7e9168500eca…` |
-| `0.1.3-alpha.2` | 2026-09-07 | 15.1 KB | `6bced5e2da100050…` |
-| `0.1.2-rc.1` | 2026-09-03 | 14.9 KB | `ca370668053ad6d0…` |
-| `0.1.2-alpha.5` | 2026-09-02 | 14.9 KB | `c6d469e0227c59b0…` |
-| `0.1.2-alpha.4` | 2026-09-01 | 14.9 KB | `4ff27f5ec83993e0…` |
-| `0.1.2-alpha.3` | 2026-08-31 | 14.9 KB | `33094a4be271f9e7…` |
-| `0.1.2-alpha.2` | 2026-08-30 | 14.9 KB | `5bf062a26a490853…` |
-| `0.1.1-rc.2` | 2026-08-21 | 32.9 KB | `47ec05f45ada5ab8…` |
-| `0.1.1-rc.1` | 2026-08-21 | 32.9 KB | `c58c1e358419c890…` |
-| `0.1.0-rc.8` | 2026-08-19 | 32.9 KB | `b8b0db6f3bcf3aed…` |
-| `0.1.0-rc.7` | 2026-08-17 | 32.1 KB | `2f8f0b763d611ac5…` |
-| `0.1.0-rc.6` | 2026-08-13 | 31.9 KB | `1b8a9a0ad3c7feae…` |
-| `0.1.0-rc.3` | 2026-08-13 | 31.9 KB | `5483b2862a126396…` |
-| `0.1.0-rc.2` | 2026-08-13 | 31.9 KB | `90598f6ca2bbb076…` |
-| `0.0.1-rc.5` | 2026-08-12 | 31.9 KB | `e472a52cc905e1aa…` |
-| `0.0.1-rc.2` | 2026-08-11 | 25.6 KB | `4ed0a571b7f8de9c…` |
-| `0.0.1-rc.1` | 2026-08-10 | 23.8 KB | `0b06d87462574359…` |
+| 软件版本 | 发布日期 | 下载地址 |
+| --- | --- | --- |
+| dsh 0.4.1-alpha.1 for npm | (2026-12-29) | https://github.com/so135/dsh-archive/releases/download/0.4.1-alpha.1/dsh-0.4.1-alpha.1.tgz |
+| dsh 0.4.0-rc.2 for npm | (2026-12-29) | https://github.com/so135/dsh-archive/releases/download/0.4.0-rc.2/dsh-0.4.0-rc.2.tgz |
+| dsh 0.0.0-stage.1 for npm | (2026-12-27) | https://github.com/so135/dsh-archive/releases/download/0.0.0-stage.1/dsh-0.0.0-stage.1.tgz |
+| dsh 0.4.0-rc.1 for npm | (2026-12-26) | https://github.com/so135/dsh-archive/releases/download/0.4.0-rc.1/dsh-0.4.0-rc.1.tgz |
+| dsh 0.4.0-alpha.3 for npm | (2026-12-26) | https://github.com/so135/dsh-archive/releases/download/0.4.0-alpha.3/dsh-0.4.0-alpha.3.tgz |
+| dsh 0.4.0-alpha.2 for npm | (2026-12-26) | https://github.com/so135/dsh-archive/releases/download/0.4.0-alpha.2/dsh-0.4.0-alpha.2.tgz |
+| dsh 0.4.0-alpha.1 for npm | (2026-12-23) | https://github.com/so135/dsh-archive/releases/download/0.4.0-alpha.1/dsh-0.4.0-alpha.1.tgz |
+| dsh 0.3.0-rc.5 for npm | (2026-12-23) | https://github.com/so135/dsh-archive/releases/download/0.3.0-rc.5/dsh-0.3.0-rc.5.tgz |
+| dsh 0.3.0-rc.4 for npm | (2026-12-17) | https://github.com/so135/dsh-archive/releases/download/0.3.0-rc.4/dsh-0.3.0-rc.4.tgz |
+| dsh 0.3.0-rc.3 for npm | (2026-12-16) | https://github.com/so135/dsh-archive/releases/download/0.3.0-rc.3/dsh-0.3.0-rc.3.tgz |
+| dsh 0.3.0-rc.2 for npm | (2026-12-14) | https://github.com/so135/dsh-archive/releases/download/0.3.0-rc.2/dsh-0.3.0-rc.2.tgz |
+| dsh 0.3.0-rc.1 for npm | (2026-12-12) | https://github.com/so135/dsh-archive/releases/download/0.3.0-rc.1/dsh-0.3.0-rc.1.tgz |
+| dsh 0.3.0-alpha.1 for npm | (2026-12-11) | https://github.com/so135/dsh-archive/releases/download/0.3.0-alpha.1/dsh-0.3.0-alpha.1.tgz |
+| dsh 0.2.3-alpha.4 for npm | (2026-12-05) | https://github.com/so135/dsh-archive/releases/download/0.2.3-alpha.4/dsh-0.2.3-alpha.4.tgz |
+| dsh 0.2.3-alpha.3 for npm | (2026-11-28) | https://github.com/so135/dsh-archive/releases/download/0.2.3-alpha.3/dsh-0.2.3-alpha.3.tgz |
+| dsh 0.2.3-alpha.2 for npm | (2026-11-22) | https://github.com/so135/dsh-archive/releases/download/0.2.3-alpha.2/dsh-0.2.3-alpha.2.tgz |
+| dsh 0.2.3-alpha.1 for npm | (2026-11-22) | https://github.com/so135/dsh-archive/releases/download/0.2.3-alpha.1/dsh-0.2.3-alpha.1.tgz |
+| dsh 0.2.2-rc.5 for npm | (2026-11-18) | https://github.com/so135/dsh-archive/releases/download/0.2.2-rc.5/dsh-0.2.2-rc.5.tgz |
+| dsh 0.2.2-rc.4 for npm | (2026-11-17) | https://github.com/so135/dsh-archive/releases/download/0.2.2-rc.4/dsh-0.2.2-rc.4.tgz |
+| dsh 0.2.2-rc.3 for npm | (2026-11-13) | https://github.com/so135/dsh-archive/releases/download/0.2.2-rc.3/dsh-0.2.2-rc.3.tgz |
+| dsh 0.2.2-rc.2 for npm | (2026-11-12) | https://github.com/so135/dsh-archive/releases/download/0.2.2-rc.2/dsh-0.2.2-rc.2.tgz |
+| dsh 0.2.2-rc.1 for npm | (2026-11-04) | https://github.com/so135/dsh-archive/releases/download/0.2.2-rc.1/dsh-0.2.2-rc.1.tgz |
+| dsh 0.2.2-alpha.3 for npm | (2026-11-03) | https://github.com/so135/dsh-archive/releases/download/0.2.2-alpha.3/dsh-0.2.2-alpha.3.tgz |
+| dsh 0.2.1-rc.5 for npm | (2026-10-29) | https://github.com/so135/dsh-archive/releases/download/0.2.1-rc.5/dsh-0.2.1-rc.5.tgz |
+| dsh 0.2.2-alpha.2 for npm | (2026-10-27) | https://github.com/so135/dsh-archive/releases/download/0.2.2-alpha.2/dsh-0.2.2-alpha.2.tgz |
+| dsh 0.2.1-rc.4 for npm | (2026-10-26) | https://github.com/so135/dsh-archive/releases/download/0.2.1-rc.4/dsh-0.2.1-rc.4.tgz |
+| dsh 0.2.1-rc.3 for npm | (2026-10-23) | https://github.com/so135/dsh-archive/releases/download/0.2.1-rc.3/dsh-0.2.1-rc.3.tgz |
+| dsh 0.2.1-rc.2 for npm | (2026-10-17) | https://github.com/so135/dsh-archive/releases/download/0.2.1-rc.2/dsh-0.2.1-rc.2.tgz |
+| dsh 0.2.1-rc.1 for npm | (2026-10-17) | https://github.com/so135/dsh-archive/releases/download/0.2.1-rc.1/dsh-0.2.1-rc.1.tgz |
+| dsh 0.2.1-alpha.5 for npm | (2026-10-16) | https://github.com/so135/dsh-archive/releases/download/0.2.1-alpha.5/dsh-0.2.1-alpha.5.tgz |
+| dsh 0.2.1-alpha.4 for npm | (2026-10-15) | https://github.com/so135/dsh-archive/releases/download/0.2.1-alpha.4/dsh-0.2.1-alpha.4.tgz |
+| dsh 0.2.1-alpha.3 for npm | (2026-10-14) | https://github.com/so135/dsh-archive/releases/download/0.2.1-alpha.3/dsh-0.2.1-alpha.3.tgz |
+| dsh 0.2.1-alpha.2 for npm | (2026-10-09) | https://github.com/so135/dsh-archive/releases/download/0.2.1-alpha.2/dsh-0.2.1-alpha.2.tgz |
+| dsh 0.2.1-alpha.1 for npm | (2026-10-03) | https://github.com/so135/dsh-archive/releases/download/0.2.1-alpha.1/dsh-0.2.1-alpha.1.tgz |
+| dsh 0.2.0-rc.2 for npm | (2026-09-29) | https://github.com/so135/dsh-archive/releases/download/0.2.0-rc.2/dsh-0.2.0-rc.2.tgz |
+| dsh 0.2.0-rc.1 for npm | (2026-09-28) | https://github.com/so135/dsh-archive/releases/download/0.2.0-rc.1/dsh-0.2.0-rc.1.tgz |
+| dsh 0.1.7-rc.2 for npm | (2026-09-24) | https://github.com/so135/dsh-archive/releases/download/0.1.7-rc.2/dsh-0.1.7-rc.2.tgz |
+| dsh 0.1.7-rc.1 for npm | (2026-09-23) | https://github.com/so135/dsh-archive/releases/download/0.1.7-rc.1/dsh-0.1.7-rc.1.tgz |
+| dsh 0.1.7-alpha.2 for npm | (2026-09-22) | https://github.com/so135/dsh-archive/releases/download/0.1.7-alpha.2/dsh-0.1.7-alpha.2.tgz |
+| dsh 0.1.7-alpha.1 for npm | (2026-09-22) | https://github.com/so135/dsh-archive/releases/download/0.1.7-alpha.1/dsh-0.1.7-alpha.1.tgz |
+| dsh 0.1.5-rc.3 for npm | (2026-09-22) | https://github.com/so135/dsh-archive/releases/download/0.1.5-rc.3/dsh-0.1.5-rc.3.tgz |
+| dsh 0.1.6-alpha.2 for npm | (2026-09-17) | https://github.com/so135/dsh-archive/releases/download/0.1.6-alpha.2/dsh-0.1.6-alpha.2.tgz |
+| dsh 0.1.6-alpha.1 for npm | (2026-09-15) | https://github.com/so135/dsh-archive/releases/download/0.1.6-alpha.1/dsh-0.1.6-alpha.1.tgz |
+| dsh 0.1.5-rc.2 for npm | (2026-09-10) | https://github.com/so135/dsh-archive/releases/download/0.1.5-rc.2/dsh-0.1.5-rc.2.tgz |
+| dsh 0.1.5-rc.1 for npm | (2026-09-10) | https://github.com/so135/dsh-archive/releases/download/0.1.5-rc.1/dsh-0.1.5-rc.1.tgz |
+| dsh 0.1.5-alpha.2 for npm | (2026-09-09) | https://github.com/so135/dsh-archive/releases/download/0.1.5-alpha.2/dsh-0.1.5-alpha.2.tgz |
+| dsh 0.1.5-alpha.1 for npm | (2026-09-08) | https://github.com/so135/dsh-archive/releases/download/0.1.5-alpha.1/dsh-0.1.5-alpha.1.tgz |
+| dsh 0.1.3-alpha.2 for npm | (2026-09-07) | https://github.com/so135/dsh-archive/releases/download/0.1.3-alpha.2/dsh-0.1.3-alpha.2.tgz |
+| dsh 0.1.2-rc.1 for npm | (2026-09-03) | https://github.com/so135/dsh-archive/releases/download/0.1.2-rc.1/dsh-0.1.2-rc.1.tgz |
+| dsh 0.1.2-alpha.5 for npm | (2026-09-02) | https://github.com/so135/dsh-archive/releases/download/0.1.2-alpha.5/dsh-0.1.2-alpha.5.tgz |
+| dsh 0.1.2-alpha.4 for npm | (2026-09-01) | https://github.com/so135/dsh-archive/releases/download/0.1.2-alpha.4/dsh-0.1.2-alpha.4.tgz |
+| dsh 0.1.2-alpha.3 for npm | (2026-08-31) | https://github.com/so135/dsh-archive/releases/download/0.1.2-alpha.3/dsh-0.1.2-alpha.3.tgz |
+| dsh 0.1.2-alpha.2 for npm | (2026-08-30) | https://github.com/so135/dsh-archive/releases/download/0.1.2-alpha.2/dsh-0.1.2-alpha.2.tgz |
+| dsh 0.1.1-rc.2 for npm | (2026-08-21) | https://github.com/so135/dsh-archive/releases/download/0.1.1-rc.2/dsh-0.1.1-rc.2.tgz |
+| dsh 0.1.1-rc.1 for npm | (2026-08-21) | https://github.com/so135/dsh-archive/releases/download/0.1.1-rc.1/dsh-0.1.1-rc.1.tgz |
+| dsh 0.1.0-rc.8 for npm | (2026-08-19) | https://github.com/so135/dsh-archive/releases/download/0.1.0-rc.8/dsh-0.1.0-rc.8.tgz |
+| dsh 0.1.0-rc.7 for npm | (2026-08-17) | https://github.com/so135/dsh-archive/releases/download/0.1.0-rc.7/dsh-0.1.0-rc.7.tgz |
+| dsh 0.1.0-rc.6 for npm | (2026-08-13) | https://github.com/so135/dsh-archive/releases/download/0.1.0-rc.6/dsh-0.1.0-rc.6.tgz |
+| dsh 0.1.0-rc.3 for npm | (2026-08-13) | https://github.com/so135/dsh-archive/releases/download/0.1.0-rc.3/dsh-0.1.0-rc.3.tgz |
+| dsh 0.1.0-rc.2 for npm | (2026-08-13) | https://github.com/so135/dsh-archive/releases/download/0.1.0-rc.2/dsh-0.1.0-rc.2.tgz |
+| dsh 0.0.1-rc.5 for npm | (2026-08-12) | https://github.com/so135/dsh-archive/releases/download/0.0.1-rc.5/dsh-0.0.1-rc.5.tgz |
+| dsh 0.0.1-rc.2 for npm | (2026-08-11) | https://github.com/so135/dsh-archive/releases/download/0.0.1-rc.2/dsh-0.0.1-rc.2.tgz |
+| dsh 0.0.1-rc.1 for npm | (2026-08-10) | https://github.com/so135/dsh-archive/releases/download/0.0.1-rc.1/dsh-0.0.1-rc.1.tgz |
 
 ## 说明
 
-本仓库只是 dsh 发布包的归档镜像，方便离线保存和回退到任意历史版本。dsh 本体由 DeepSeek 开发，版权归原作者所有；使用前请留意上游项目的许可与安全说明，alpha / rc 版本可能包含不兼容变更，不建议用于生产环境。
+- 共归档 63 个 npm 版本，当前 `latest` = `0.4.0-rc.2`，`alpha` = `0.4.1-alpha.1`；定时任务每 6 小时检查一次，有新版本自动下载、上传到 Releases 并更新本页
+- macOS / Linux 桌面版官方只提供最新版固定链接，历史版本官方不提供下载，本仓库从开始归档之日起保存每一版；0.1.3-alpha.2 及更早官方还没有桌面应用，无桌面版可下
+- 也可以直接用 npm 安装指定版本：`npm install -g @deepseek-ai/dsh@0.4.0-rc.2`
+- 校验文件：仓库根目录有 `SHA256SUMS`、`manifest.json`（npm 版本清单）、`desktop-manifest.json`（桌面版清单）和 `version.json`（全部下载地址清单）
+- 本仓库只是 dsh 发布包的归档镜像，方便离线保存和回退到任意历史版本。dsh 本体由 DeepSeek 开发，版权归原作者所有；alpha / rc 版本可能包含不兼容变更，不建议用于生产环境
