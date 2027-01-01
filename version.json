@@ -1,5 +1,12 @@
 [
   {
+    "name": "dsh 0.4.1-alpha.2 for npm",
+    "version": "0.4.1-alpha.2",
+    "platform": "npm",
+    "publish_date": "2027-01-01",
+    "url": "https://github.com/so135/dsh-archive/releases/download/0.4.1-alpha.2/dsh-0.4.1-alpha.2.tgz"
+  },
+  {
     "name": "dsh 0.4.1-alpha.1 for npm",
     "version": "0.4.1-alpha.1",
     "platform": "npm",

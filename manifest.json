@@ -2,12 +2,12 @@
   "package": "@deepseek-ai/dsh",
   "description": "dsh CLI: profile launch, plugin management, and configuration inspection",
   "dist_tags": {
-    "latest": "0.4.0-rc.2",
     "stage": "0.0.0-stage.1",
+    "latest": "0.4.0-rc.2",
     "next": "0.4.0-rc.2",
-    "alpha": "0.4.1-alpha.1"
+    "alpha": "0.4.1-alpha.2"
   },
-  "version_count": 63,
+  "version_count": 64,
   "versions": [
     {
       "version": "0.0.1-rc.1",
@@ -638,6 +638,16 @@
       "integrity_verified": true,
       "published": "2026-12-29T13:36:14.063Z",
       "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.4.1-alpha.1.tgz"
+    },
+    {
+      "version": "0.4.1-alpha.2",
+      "file": "releases/dsh-0.4.1-alpha.2.tgz",
+      "size_bytes": 6063577,
+      "sha256": "870b653b984f02df376f5ce7d9ffa2925d98f6691eff98b3c830e6cc7cd26c6f",
+      "npm_integrity": "sha512-ho4yIgprByZQ8WphFfnkErdYuWQ5NVXTEVyJGSuOzAIkzuuMFdohXhTpX6TUgR5OzTQE7SUDMHP3ayDu6wV/VQ==",
+      "integrity_verified": true,
+      "published": "2027-01-01T10:23:36.334Z",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.4.1-alpha.2.tgz"
     }
   ]
 }

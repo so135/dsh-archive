@@ -78,6 +78,7 @@ DeepSeek Harness dsh 历史版本下载地址，npm 包来自官方 registry，�
 
 | 软件版本 | 发布日期 | 下载地址 |
 | --- | --- | --- |
+| dsh 0.4.1-alpha.2 for npm | (2027-01-01) | https://github.com/so135/dsh-archive/releases/download/0.4.1-alpha.2/dsh-0.4.1-alpha.2.tgz |
 | dsh 0.4.1-alpha.1 for npm | (2026-12-29) | https://github.com/so135/dsh-archive/releases/download/0.4.1-alpha.1/dsh-0.4.1-alpha.1.tgz |
 | dsh 0.4.0-rc.2 for npm | (2026-12-29) | https://github.com/so135/dsh-archive/releases/download/0.4.0-rc.2/dsh-0.4.0-rc.2.tgz |
 | dsh 0.0.0-stage.1 for npm | (2026-12-27) | https://github.com/so135/dsh-archive/releases/download/0.0.0-stage.1/dsh-0.0.0-stage.1.tgz |
@@ -144,7 +145,7 @@ DeepSeek Harness dsh 历史版本下载地址，npm 包来自官方 registry，�
 
 ## 说明
 
-- 共归档 63 个 npm 版本，当前 `latest` = `0.4.0-rc.2`，`alpha` = `0.4.1-alpha.1`；定时任务每 6 小时检查一次，有新版本自动下载、上传到 Releases 并更新本页
+- 共归档 64 个 npm 版本，当前 `latest` = `0.4.0-rc.2`，`alpha` = `0.4.1-alpha.2`；定时任务每 6 小时检查一次，有新版本自动下载、上传到 Releases 并更新本页
 - macOS / Linux 桌面版官方只提供最新版固定链接，历史版本官方不提供下载，本仓库从开始归档之日起保存每一版；0.1.3-alpha.2 及更早官方还没有桌面应用，无桌面版可下
 - 也可以直接用 npm 安装指定版本：`npm install -g @deepseek-ai/dsh@0.4.0-rc.2`
 - 校验文件：仓库根目录有 `SHA256SUMS`、`manifest.json`（npm 版本清单）、`desktop-manifest.json`（桌面版清单）和 `version.json`（全部下载地址清单）
